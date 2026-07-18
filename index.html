@@ -8,81 +8,138 @@
   <title>Tablero Académico — Organización de estudio</title>
   <link rel="canonical" href="https://tablero-academico.github.io/">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <main>
   <header class="site-header">
     <a class="logo" href="#inicio"><span>TA</span><div><b>Tablero Académico</b><small>Organización de estudio</small></div></a>
-    <nav><a href="#funciones">Funciones</a><a href="#como-funciona">Cómo funciona</a><a href="#preguntas">Preguntas</a><a href="#legal">Privacidad</a></nav>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#funciones" data-open-panel="funciones">Funciones</a>
+      <a href="#confianza" data-open-panel="confianza">Confianza</a>
+      <a href="#ayuda" data-open-panel="ayuda">Ayuda</a>
+      <a class="support-link" href="mailto:tableroacademico@gmail.com">✉ Soporte</a>
+    </nav>
     <a class="button small" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Abrir la app</a>
   </header>
 
-  <section id="inicio" class="hero">
+  <section id="inicio" class="hero compact-hero">
     <div class="hero-copy">
       <p class="eyebrow">GRATUITA · SIN PUBLICIDAD</p>
       <h1>Tu cursada, ordenada en un solo lugar.</h1>
-      <p class="lead">Organizá materias, actividades, exámenes y materiales sin depender de planillas complicadas. La app te muestra qué conviene hacer y te deja abrir el material justo donde lo necesitás.</p>
-      <div class="hero-actions"><a class="button" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Empezar gratis →</a><a class="button ghost" href="#como-funciona">Ver cómo funciona</a></div>
-      <p class="micro">Creás tu cuenta con correo y contraseña. Cada usuario conserva su propia información.</p>
+      <p class="lead">Materias, actividades, exámenes y materiales reunidos en una herramienta que te ayuda a decidir qué hacer primero.</p>
+      <div class="hero-actions">
+        <a class="button" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Empezar gratis →</a>
+        <button class="button ghost" type="button" data-open-panel="como-funciona">Ver cómo funciona</button>
+      </div>
+      <p class="micro">Cuenta con correo y contraseña · Tus archivos locales no se suben · Respaldo exportable</p>
     </div>
-    <div class="app-shot" aria-label="Ejemplo visual del Tablero Académico">
+    <div class="app-shot compact-shot" aria-label="Ejemplo visual del Tablero Académico">
       <aside><div class="mini-brand">TA</div><span class="active">Inicio</span><span>Agenda</span><span>Materias</span><span>Exámenes</span><span>Radar</span></aside>
       <div class="shot-main"><small>2026 · SEGUNDO CUATRIMESTRE</small><h3>Buen día, Estudiante</h3><section><div><b>Tu plan para hoy</b><h4>Preparar trabajo práctico</h4><p>Metodología · vence mañana</p><button>Abrir material</button></div><div class="exam"><small>PRÓXIMO EXAMEN</small><b>Constitucional</b><strong>14 <i>días</i></strong></div></section></div>
     </div>
   </section>
 
-  <section class="trust-strip"><span>✓ Acceso gratuito</span><span>✓ Datos separados por cuenta</span><span>✓ Archivos locales en tu dispositivo</span><span>✓ Modo claro y oscuro</span></section>
+  <section class="trust-strip" aria-label="Características principales"><span>✓ Acceso gratuito</span><span>✓ Sin publicidad</span><span>✓ Datos por cuenta</span><span>✓ Archivos en tu dispositivo</span><span>✓ Soporte por correo</span></section>
 
-  <section id="funciones" class="section">
-    <div class="section-heading"><p class="eyebrow">LO IMPORTANTE, SIN RUIDO</p><h2>Una herramienta para estudiar, no otra cosa para aprender a usar.</h2><p>Podés empezar con lo básico y abrir las opciones avanzadas cuando realmente las necesites.</p></div>
-    <div class="feature-grid">
-      <article><span>01</span><h3>Agenda clara</h3><p>Mirá qué vence hoy, esta semana o más adelante sin perderte en listas interminables.</p></article>
-      <article><span>02</span><h3>Todo por materia</h3><p>Reuní actividades, exámenes, notas, enlaces y el acceso a tu carpeta de estudio.</p></article>
-      <article><span>03</span><h3>Radar de pendientes</h3><p>Detectá rápidamente vencidas, prioridades altas y próximas entregas.</p></article>
-      <article><span>04</span><h3>Materiales a mano</h3><p>Abrí el enlace, archivo o carpeta vinculado desde la actividad que estás revisando.</p></article>
-      <article><span>05</span><h3>Cuenta personal</h3><p>Tus datos académicos se sincronizan entre dispositivos y cada cuenta ve solo su información.</p></article>
-      <article><span>06</span><h3>Respaldo propio</h3><p>Podés descargar una copia JSON de tus materias, actividades y exámenes cuando quieras.</p></article>
+  <section id="experiencia" class="experience-shell">
+    <div class="experience-intro">
+      <div><p class="eyebrow">EXPLORÁ SIN PERDERTE</p><h2>Elegí qué querés conocer.</h2></div>
+      <div class="panel-tabs" role="tablist" aria-label="Secciones de información">
+        <button id="tab-funciones" class="section-tab active" role="tab" aria-selected="true" aria-controls="panel-funciones" data-panel="funciones">Funciones</button>
+        <button id="tab-como" class="section-tab" role="tab" aria-selected="false" aria-controls="panel-como-funciona" data-panel="como-funciona">Cómo funciona</button>
+        <button id="tab-confianza" class="section-tab" role="tab" aria-selected="false" aria-controls="panel-confianza" data-panel="confianza">Confianza</button>
+        <button id="tab-ayuda" class="section-tab" role="tab" aria-selected="false" aria-controls="panel-ayuda" data-panel="ayuda">Ayuda y contacto</button>
+      </div>
     </div>
+
+    <section id="panel-funciones" class="experience-panel active" role="tabpanel" aria-labelledby="tab-funciones" data-panel-content="funciones">
+      <div class="panel-heading"><div><p class="eyebrow">LO IMPORTANTE, SIN RUIDO</p><h2>Todo lo necesario para organizar tu estudio.</h2></div><p>Empezá con las funciones básicas. Las opciones avanzadas quedan disponibles cuando las necesites.</p></div>
+      <div class="feature-grid compact-grid">
+        <article><span>01</span><h3>Agenda clara</h3><p>Separá vencidas, actividades de hoy y próximos compromisos sin listas interminables.</p></article>
+        <article><span>02</span><h3>Todo por materia</h3><p>Consultá pendientes, tareas realizadas, exámenes, notas y materiales relacionados.</p></article>
+        <article><span>03</span><h3>Radar de pendientes</h3><p>Detectá rápidamente vencimientos, prioridades altas y tareas próximas.</p></article>
+        <article><span>04</span><h3>Materiales a mano</h3><p>Abrí el enlace, archivo o carpeta desde cualquier vista donde aparezca la actividad.</p></article>
+        <article><span>05</span><h3>Cuenta personal</h3><p>Cada usuario conserva su información y puede sincronizarla entre dispositivos.</p></article>
+        <article><span>06</span><h3>Respaldo propio</h3><p>Exportá una copia JSON de materias, actividades y exámenes cuando quieras.</p></article>
+      </div>
+      <div class="panel-actions"><button class="text-action" type="button" data-open-panel="como-funciona">Ver cómo se empieza →</button><a class="text-action" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Abrir la aplicación →</a></div>
+    </section>
+
+    <section id="panel-como-funciona" class="experience-panel" role="tabpanel" aria-labelledby="tab-como" data-panel-content="como-funciona">
+      <div class="panel-heading"><div><p class="eyebrow">TRES PASOS</p><h2>De la cursada al material, sin dar vueltas.</h2></div><p>La guía inicial acompaña la primera configuración y después aparece ayuda contextual cuando abrís una función nueva.</p></div>
+      <div class="steps-grid">
+        <article><span>1</span><h3>Prepará tu tablero</h3><p>Indicá tu nombre, período y materias. La carpeta principal de cada materia es opcional y puede agregarse después.</p></article>
+        <article><span>2</span><h3>Cargá una actividad</h3><p>Agregá fecha, prioridad, duración, notas y, si corresponde, un enlace, archivo o carpeta.</p></article>
+        <article><span>3</span><h3>Elegí por dónde empezar</h3><p>Inicio, Agenda y Radar muestran la misma información desde distintos ángulos para ayudarte a decidir.</p></article>
+      </div>
+      <div class="mini-window radar-preview"><div class="window-title"><span>Radar</span><small>Ejemplo de organización</small></div><div class="radar-row urgent"><b>Derecho Penal II</b><span>Lectura de la unidad 4</span><em>Vence hoy</em></div><div class="radar-row soon"><b>Metodología</b><span>Revisar bibliografía</span><em>Faltan 3 días</em></div><div class="radar-row calm"><b>Constitucional</b><span>Preparar resumen</span><em>Faltan 7 días</em></div></div>
+      <div class="panel-actions"><a class="button" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Crear mi tablero</a><button class="text-action" type="button" data-open-panel="confianza">Revisar privacidad y confianza →</button></div>
+    </section>
+
+    <section id="panel-confianza" class="experience-panel" role="tabpanel" aria-labelledby="tab-confianza" data-panel-content="confianza">
+      <div class="panel-heading"><div><p class="eyebrow">CONFIANZA SIN PROMESAS VACÍAS</p><h2>Lo que hace, lo que no hace y cómo pedir ayuda.</h2></div><p>No inventamos valoraciones ni urgencia. Preferimos explicar con claridad los límites del servicio.</p></div>
+      <div class="trust-cards">
+        <article><strong>Gratis</strong><p>Actualmente no tiene suscripción, publicidad ni funciones pagas.</p></article>
+        <article><strong>Archivos locales</strong><p>Los archivos y carpetas no se cargan al servidor; permanecen en tu dispositivo.</p></article>
+        <article><strong>Respaldo</strong><p>Podés exportar tus datos. Los archivos locales deben volver a vincularse en otro equipo.</p></article>
+        <article><strong>Contacto real</strong><p><a href="mailto:tableroacademico@gmail.com">tableroacademico@gmail.com</a></p></article>
+      </div>
+
+      <div class="trust-layout">
+        <div class="objections">
+          <h3>Las 5 dudas más razonables antes de usarla</h3>
+          <details open><summary><span>1</span> ¿De verdad es gratuita?</summary><p>Sí, actualmente es gratuita y no muestra publicidad. Si esto cambiara, debería comunicarse con claridad; no hay contadores ni ofertas artificiales para presionarte.</p></details>
+          <details><summary><span>2</span> ¿Qué pasa con mis datos?</summary><p>La cuenta y los datos académicos se guardan mediante Firebase. Cada cuenta accede a su tablero. No se venden datos ni se utilizan para publicidad.</p></details>
+          <details><summary><span>3</span> ¿Voy a perder tiempo aprendiendo a usarla?</summary><p>Hay una configuración guiada y un modo básico para empezar. Algunas funciones avanzadas requieren una pequeña configuración, pero son opcionales.</p></details>
+          <details><summary><span>4</span> ¿Y si cambio de equipo o pierdo información?</summary><p>Los datos de la cuenta se sincronizan y podés exportar un respaldo. Los archivos y carpetas locales no se trasladan automáticamente: tendrás que volver a seleccionarlos.</p></details>
+          <details><summary><span>5</span> ¿Quién responde si algo falla?</summary><p>Es un proyecto gratuito y pequeño, no un servicio con atención las 24 horas. Podés escribir al correo de soporte y se revisará el problema tan pronto como sea posible.</p></details>
+        </div>
+
+        <form id="feedback-form" class="feedback-card">
+          <p class="eyebrow">TU EXPERIENCIA IMPORTA</p>
+          <h3>Valorá Tablero Académico</h3>
+          <p class="form-intro">La valoración se envía por correo. No se publica automáticamente ni se mostrará como testimonio sin tu autorización.</p>
+          <fieldset><legend>Puntuación</legend><div class="star-rating">
+            <input id="star5" name="rating" type="radio" value="5" required><label for="star5" title="5 estrellas">★</label>
+            <input id="star4" name="rating" type="radio" value="4"><label for="star4" title="4 estrellas">★</label>
+            <input id="star3" name="rating" type="radio" value="3"><label for="star3" title="3 estrellas">★</label>
+            <input id="star2" name="rating" type="radio" value="2"><label for="star2" title="2 estrellas">★</label>
+            <input id="star1" name="rating" type="radio" value="1"><label for="star1" title="1 estrella">★</label>
+          </div></fieldset>
+          <label>Nombre o apodo <small>(opcional)</small><input name="name" type="text" maxlength="60" autocomplete="name"></label>
+          <label>Comentario<textarea name="comment" required maxlength="1200" rows="5" placeholder="¿Qué te resultó útil? ¿Qué mejorarías?"></textarea></label>
+          <label class="consent"><input name="publishPermission" type="checkbox"> Autorizo a que mi comentario pueda publicarse de forma anónima después de ser revisado.</label>
+          <button class="button" type="submit">Preparar correo con mi valoración</button>
+          <p id="feedback-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="panel-ayuda" class="experience-panel" role="tabpanel" aria-labelledby="tab-ayuda" data-panel-content="ayuda">
+      <div class="panel-heading"><div><p class="eyebrow">AYUDA Y CONTACTO</p><h2>Una respuesta clara antes de empezar.</h2></div><div class="support-card"><span>¿Necesitás ayuda?</span><a href="mailto:tableroacademico@gmail.com">tableroacademico@gmail.com</a><small>El proyecto no ofrece soporte inmediato las 24 horas.</small></div></div>
+      <div class="help-grid">
+        <div class="faq-list">
+          <details open><summary>¿Los archivos que vinculo se suben?<span>＋</span></summary><p>No. Permanecen en tu dispositivo. Los enlaces sí forman parte de los datos sincronizados.</p></details>
+          <details><summary>¿Qué pasa si no tengo internet?<span>＋</span></summary><p>La app conserva una copia local y, cuando vuelve la conexión, intenta sincronizar los cambios.</p></details>
+          <details><summary>¿La versión descargable es igual?<span>＋</span></summary><p>No. Es una versión independiente que comienza vacía, no tiene cuenta y guarda los datos solamente en ese navegador.</p></details>
+          <details><summary>¿Puedo eliminar mi información?<span>＋</span></summary><p>Podés solicitar la eliminación de tu cuenta y datos escribiendo al correo de soporte desde la dirección asociada a tu cuenta.</p></details>
+        </div>
+        <div class="version-card"><span class="tag">ELEGÍ CÓMO USARLA</span><h3>Aplicación con cuenta</h3><p>La opción recomendada para sincronizar el tablero entre dispositivos.</p><a class="button" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Abrir aplicación</a><hr><h3>Versión HTML vacía</h3><p>Un único archivo, sin registro y sin sincronización.</p><a class="button ghost" download href="downloads/tablero-academico-local.html">Descargar HTML</a></div>
+      </div>
+      <div class="legal-accordion">
+        <details><summary>Política de privacidad</summary><div><p><b>Datos tratados.</b> Para crear la cuenta se utiliza el nombre y correo electrónico. La app guarda las materias, actividades, exámenes, notas, estados y enlaces que el usuario decida cargar.</p><p><b>Finalidad.</b> Los datos se utilizan para prestar el servicio y sincronizar el tablero.</p><p><b>Proveedor técnico.</b> La autenticación y los datos académicos utilizan Firebase, un servicio de Google. No se venden datos ni se utilizan para publicidad.</p><p><b>Derechos.</b> Podés solicitar corrección o eliminación escribiendo a <a href="mailto:tableroacademico@gmail.com">tableroacademico@gmail.com</a>.</p></div></details>
+        <details><summary>Condiciones de uso</summary><div><p>Tablero Académico es una herramienta gratuita de organización personal. No representa a una universidad ni sustituye indicaciones docentes o profesionales.</p><p>Cada persona es responsable de la información, enlaces y materiales que incorpora. No se garantiza funcionamiento ininterrumpido y se recomienda exportar respaldos periódicos.</p></div></details>
+        <details><summary>Uso por adolescentes</summary><div><p>La herramienta puede ser utilizada por estudiantes menores de edad. Se recomienda que lo hagan con conocimiento de una persona adulta responsable y que no carguen información sensible innecesaria.</p></div></details>
+      </div>
+    </section>
   </section>
 
-  <section id="como-funciona" class="section steps">
-    <div class="section-heading"><p class="eyebrow">CÓMO FUNCIONA</p><h2>De la tarea al material, sin dar vueltas.</h2></div>
-    <div class="showcase"><div><p class="step-num">01</p><h3>Cargás tus materias</h3><p>Elegís un nombre, un color y, si querés, el enlace o carpeta principal de cada materia.</p></div><div class="mini-window materials-window"><div class="window-title"><span>Materia</span><small>Todo en un mismo lugar</small></div><h4>Derecho Constitucional</h4><p>Próxima actividad: preparar resumen para el parcial.</p><div class="material-actions"><span>↗ Abrir enlace</span><span>▧ Abrir archivo</span><span>⌁ Abrir carpeta</span></div></div></div>
-    <div class="showcase reverse"><div><p class="step-num">02</p><h3>Agregás lo que tenés que hacer</h3><p>Fecha, hora, prioridad y duración son simples de completar. También podés vincular una actividad con un examen.</p></div><div class="mini-window materials-window"><div class="window-title"><span>Actividad</span><small>Todo en un mismo lugar</small></div><h4>Preparar exposición</h4><p>Notas: revisar los capítulos 2 y 3 antes de la clase.</p><div class="material-actions"><span>↗ Abrir enlace</span><span>▧ Abrir archivo</span><span>⌁ Abrir carpeta</span></div></div></div>
-    <div class="showcase"><div><p class="step-num">03</p><h3>El Radar te ayuda a decidir</h3><p>Las actividades se ordenan por vencimiento e importancia. Vos decidís qué completar, posponer o abrir.</p></div><div class="mini-window"><div class="window-title"><span>Radar</span><small>3 pendientes requieren atención</small></div><div class="radar-row urgent"><b>Derecho Penal II</b><span>Lectura de la unidad 4</span><em>Vence hoy</em></div><div class="radar-row soon"><b>Metodología</b><span>Revisar bibliografía</span><em>Faltan 3 días</em></div><div class="radar-row calm"><b>Constitucional</b><span>Preparar resumen</span><em>Faltan 7 días</em></div></div></div>
-  </section>
+  <section class="final-cta compact-cta"><p class="eyebrow">SIN PRISA NI COMPROMISO</p><h2>Probala con una materia y decidí si te resulta útil.</h2><div class="hero-actions centered"><a class="button light" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Crear mi tablero gratis →</a><a class="button outline-light" href="mailto:tableroacademico@gmail.com">Escribir a soporte</a></div></section>
 
-  <section class="section download">
-    <div><p class="eyebrow">DOS FORMAS DE USARLA</p><h2>Con cuenta o completamente local.</h2><p>La app principal sincroniza tus datos académicos. La descarga HTML es una alternativa independiente para quien prefiera guardar todo en un único navegador.</p></div>
-    <div class="download-cards">
-      <article><span class="tag recommended">RECOMENDADA</span><h3>Aplicación con cuenta</h3><ul><li>Sincronización entre dispositivos</li><li>Recuperación de contraseña</li><li>Guía inicial por usuario</li><li>Copia local para trabajar sin conexión</li></ul><a class="button" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Abrir aplicación</a></article>
-      <article><span class="tag">VERSIÓN LOCAL VACÍA</span><h3>Archivo HTML</h3><ul><li>Empieza sin materias ni actividades</li><li>No requiere registro</li><li>Datos guardados en ese navegador</li><li>Sin sincronización entre equipos</li></ul><a class="button ghost" download href="downloads/tablero-academico-local.html">Descargar HTML vacío</a><p class="micro">La guía explica cómo cargar tus propios datos. Conviene exportar respaldos regularmente.</p></article>
-    </div>
-  </section>
-
-  <section id="preguntas" class="section faq">
-    <div class="section-heading"><p class="eyebrow">PREGUNTAS FRECUENTES</p><h2>Antes de empezar.</h2></div>
-    <div>
-      <details><summary>¿La aplicación es realmente gratuita?<span>＋</span></summary><p>Sí. No tiene suscripción, publicidad ni funciones pagas.</p></details>
-      <details><summary>¿Los archivos que vinculo se suben?<span>＋</span></summary><p>No. Los archivos y carpetas permanecen en tu dispositivo. Si cambiás de computadora o celular, tendrás que volver a vincularlos. Los enlaces sí forman parte de los datos de tu tablero.</p></details>
-      <details><summary>¿Qué se sincroniza?<span>＋</span></summary><p>El nombre de tu perfil, período, materias, actividades, exámenes, estados, notas y enlaces. La sincronización requiere una cuenta con correo y contraseña.</p></details>
-      <details><summary>¿Qué pasa si no tengo internet?<span>＋</span></summary><p>La app conserva una copia local para que puedas consultar y seguir trabajando. Cuando recupera la conexión intenta sincronizar los cambios.</p></details>
-      <details><summary>¿La versión descargable es igual?<span>＋</span></summary><p>No. Es una versión local independiente: comienza vacía, funciona en un único archivo HTML y guarda los datos solamente en ese navegador.</p></details>
-    </div>
-  </section>
-
-  <section id="legal" class="section legal">
-    <div class="section-heading"><p class="eyebrow">TRANSPARENCIA</p><h2>Privacidad y condiciones de uso.</h2><p>Esta información está escrita de manera directa para que se entienda qué hace la aplicación y cuáles son sus límites.</p></div>
-    <div class="legal-grid">
-      <article id="privacidad"><h3>Política de privacidad</h3><p><b>Datos tratados.</b> Para crear la cuenta se utiliza el nombre y correo electrónico. La app guarda las materias, actividades, exámenes, notas, estados y enlaces que el usuario decida cargar.</p><p><b>Finalidad.</b> Los datos se usan exclusivamente para prestar el servicio de organización académica y sincronizar el tablero entre dispositivos.</p><p><b>Archivos locales.</b> Los archivos y carpetas vinculados no se cargan al servidor. Permanecen en el dispositivo.</p><p><b>Proveedor técnico.</b> La autenticación y los datos académicos utilizan Firebase, un servicio de Google. No se venden datos ni se utilizan para publicidad.</p><p><b>Conservación y derechos.</b> El usuario puede corregir sus datos, exportar un respaldo y solicitar la eliminación escribiendo a <a href="mailto:tableroacademico@gmail.com">tableroacademico@gmail.com</a>.</p></article>
-      <article id="terminos"><h3>Condiciones de uso</h3><p><b>Servicio gratuito.</b> Tablero Académico es una herramienta gratuita de organización personal. No representa a una universidad ni sustituye indicaciones docentes o profesionales.</p><p><b>Responsabilidad del usuario.</b> Cada persona es responsable de la información, enlaces y materiales que incorpora, y debe contar con autorización para utilizarlos.</p><p><b>Disponibilidad.</b> Se procura mantener el servicio operativo y seguro, pero no se garantiza funcionamiento ininterrumpido. Se recomienda exportar respaldos periódicos.</p><p><b>Uso indebido.</b> No se permite intentar acceder a cuentas ajenas, alterar el servicio ni emplearlo para actividades ilícitas.</p><p><b>Cambios.</b> Las funciones y estos textos pueden actualizarse para mejorar el servicio o cumplir requisitos legales.</p></article>
-    </div>
-    <div class="minor-note"><b>Uso por adolescentes:</b> la herramienta puede ser utilizada por estudiantes menores de edad. Se recomienda que lo hagan con conocimiento de una persona adulta responsable y que no carguen información sensible innecesaria.</div>
-  </section>
-
-  <section class="final-cta"><p class="eyebrow">LISTO PARA EMPEZAR</p><h2>Menos tiempo buscando. Más claridad para estudiar.</h2><a class="button light" href="https://tablero-academico.juanmosqueira.chatgpt.site/">Crear mi tablero gratis →</a></section>
-
-  <footer><a class="logo" href="#inicio"><span>TA</span><div><b>Tablero Académico</b><small>Proyecto gratuito</small></div></a><div><a href="#privacidad">Privacidad</a><a href="#terminos">Condiciones</a><a href="#preguntas">Preguntas frecuentes</a><a href="mailto:tableroacademico@gmail.com">Contacto</a></div><p>Sin publicidad · Sin venta de datos · Uso gratuito</p></footer>
+  <footer><a class="logo" href="#inicio"><span>TA</span><div><b>Tablero Académico</b><small>Proyecto gratuito</small></div></a><div><button type="button" data-open-panel="confianza">Confianza</button><button type="button" data-open-panel="ayuda">Privacidad</button><a href="mailto:tableroacademico@gmail.com">Soporte</a></div><p>Sin publicidad · Sin venta de datos · Uso gratuito</p></footer>
 </main>
+<script src="site.js"></script>
 </body>
 </html>
