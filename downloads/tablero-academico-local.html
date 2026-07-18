@@ -1,0 +1,4685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tablero de Actividades Académicas - Plantilla limpia</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #eef2f7;
+    --ink: #111827;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --primary: #1e40af;
+    --primary-2: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #0f766e;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --warn: #b45309;
+    --warn-soft: #fff7ed;
+    --soon: #92400e;
+    --soon-soft: #fffbeb;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --info-soft: #f8fafc;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+    --shadow: 0 12px 30px rgba(15, 23, 42, .08);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --focus-ring: 0 0 0 4px rgba(30, 64, 175, .14);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(30, 64, 175, .08), transparent 34rem),
+      linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .app {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 20px 22px;
+    background: rgba(255,255,255,.86);
+    border: 1px solid rgba(226, 232, 240, .9);
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+  }
+
+  h1, h2, h3, h4 { color: var(--ink); }
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.55rem, 2.1vw, 2.15rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    font-weight: 850;
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.25rem, 1.65vw, 1.55rem);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    font-weight: 820;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+    font-weight: 800;
+  }
+
+  h4 {
+    margin: 0 0 8px;
+    font-size: .94rem;
+    font-weight: 800;
+  }
+
+  .sub, .muted {
+    color: var(--muted);
+  }
+
+  .sub {
+    max-width: 760px;
+    margin: 0;
+    font-size: .98rem;
+  }
+
+  .toolbar, .settings-actions, .focus-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .toolbar { justify-content: flex-end; }
+
+  button, .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 9px 13px;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 760;
+    line-height: 1.15;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 9px 18px rgba(30, 64, 175, .16);
+    transition: background .16s ease, border-color .16s ease, color .16s ease, transform .12s ease, box-shadow .16s ease;
+  }
+
+  button:hover, .btn:hover {
+    background: var(--primary-2);
+    transform: translateY(-1px);
+  }
+
+  button:focus-visible, .btn:focus-visible, input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-color: rgba(30, 64, 175, .6);
+  }
+
+  button.secondary {
+    background: #fff;
+    color: var(--ink-2);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-sm);
+  }
+
+  button.secondary:hover {
+    background: var(--surface-2);
+    border-color: #94a3b8;
+  }
+
+  button.danger {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  button.small {
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: .82rem;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+    padding: 8px;
+    background: rgba(248, 250, 252, .88);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(12px);
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    background: transparent;
+    color: var(--muted);
+    border-color: transparent;
+    box-shadow: none;
+    padding: 9px 13px;
+  }
+
+  .tab:hover {
+    background: #fff;
+    color: var(--ink);
+    transform: none;
+  }
+
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 8px 18px rgba(30, 64, 175, .16);
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-12 { grid-column: span 12; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+    overflow: hidden;
+  }
+
+  .card:hover { box-shadow: 0 8px 22px rgba(15, 23, 42, .06); }
+
+  .visual-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .compact-title { margin-bottom: 8px; }
+  .compact-title h2, .compact-title h3 { margin-bottom: 4px; }
+
+  .metric {
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .metric .label {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 820;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+  }
+
+  .metric .value {
+    display: block;
+    margin-top: 6px;
+    font-size: clamp(1.7rem, 2.4vw, 2.25rem);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -.045em;
+  }
+
+  .progress {
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-3);
+    margin-top: 12px;
+  }
+
+  .progress > div {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: inherit;
+    transition: width .25s ease;
+  }
+
+  .focus-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 72%, var(--primary-soft) 100%);
+    border-color: #bfdbfe;
+  }
+
+  .focus-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+
+  .main-focus { border-left: 0; }
+
+  .focus-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, .9fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .focus-main h2 {
+    margin: 2px 0 8px;
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+  }
+
+  .focus-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .focus-side {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.76);
+    border-radius: 16px;
+    padding: 14px;
+  }
+
+  .focus-side .big-number {
+    display: block;
+    font-size: 2.75rem;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -.06em;
+  }
+
+  .action-summary-card { border-left: 4px solid var(--warn); }
+
+  .action-panel, .compact-action-panel {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .action-box {
+    min-height: 128px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px;
+    background: var(--surface-2);
+  }
+
+  .action-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+
+  .action-list li { margin: 6px 0; }
+
+  .quick-access { background: #fff; }
+
+  .access-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .access-tile {
+    min-height: 86px;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: none;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .access-tile:hover {
+    background: var(--primary-soft);
+    border-color: #bfdbfe;
+    transform: translateY(-1px);
+  }
+
+  .access-tile strong { font-size: .98rem; }
+  .access-tile span { color: var(--muted); font-weight: 650; font-size: .84rem; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: .76rem;
+    font-weight: 820;
+    line-height: 1.15;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .prio-extrema { background: #7f1d1d; color: #fff; }
+  .prio-alta { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+  .prio-media { background: var(--soon-soft); color: var(--soon); border-color: #fde68a; }
+  .prio-baja { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
+  .status-completado { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
+  .status-pendiente { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+  .status-encurso { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
+  .status-porver, .status-noiniciado { background: var(--surface-3); color: var(--ink-2); border-color: var(--line); }
+
+  .due-overdue { color: var(--danger); font-weight: 850; }
+  .due-today { color: var(--warn); font-weight: 850; }
+  .due-ok { color: var(--ok); font-weight: 850; }
+
+  .linkish {
+    color: var(--primary-2);
+    text-decoration: none;
+    font-weight: 800;
+  }
+
+  .linkish:hover { text-decoration: underline; }
+
+  .table-wrap {
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  th, td {
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: .74rem;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: .065em;
+  }
+
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: #f8fbff; }
+  .compact-table th, .compact-table td { padding: 8px 9px; font-size: .86rem; }
+
+  .row-overdue td { background: #fff7f7; }
+  .row-today td { background: #fffaf0; }
+  .row-soon td { background: #fffdf2; }
+
+  .completed-row td {
+    color: #64748b;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(100,116,139,.55);
+  }
+
+  .completed-row td:last-child, .completed-row input, .completed-row select { text-decoration: none; }
+  .archived-row { opacity: .55; background: var(--surface-2); }
+
+  input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 11px;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: .92rem;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+
+  textarea { min-height: 40px; resize: vertical; }
+
+  label {
+    display: grid;
+    gap: 5px;
+    color: var(--muted);
+    font-size: .79rem;
+    font-weight: 800;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.6fr) repeat(4, minmax(135px, 1fr)) auto;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 12px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(110px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .full { grid-column: 1 / -1; }
+
+  .quick-card {
+    border-color: #bbf7d0;
+    background: linear-gradient(135deg, #ffffff 0%, var(--ok-soft) 100%);
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: minmax(145px, 1fr) minmax(260px, 2fr) minmax(145px, .9fr) minmax(130px, .8fr) auto;
+    gap: 10px;
+    align-items: end;
+  }
+
+  .advanced-panel { padding: 0; }
+
+  .advanced-panel > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .advanced-panel > summary::-webkit-details-marker { display: none; }
+  .advanced-panel > summary span { color: var(--muted); font-size: .86rem; font-weight: 700; }
+  .advanced-panel[open] > summary { border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .advanced-panel > .form-grid, .advanced-panel > .aux-grid, .advanced-panel > button { margin: 16px 18px; }
+
+  .subject-grid, .prep-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .subject-card, .prep-card, .settings-card, .agenda-day {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .subject-card, .prep-card, .settings-card { padding: 15px; }
+
+  .subject-head, .prep-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .subject-head h3, .prep-head h3 { margin: 0; font-size: 1.12rem; }
+
+  .mini-stats, .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .mini-stat, .stat-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px;
+  }
+
+  .mini-stat span, .stat-pill span { display: block; color: var(--muted); font-size: .74rem; font-weight: 700; }
+  .mini-stat strong, .stat-pill strong { display: block; font-size: 1.1rem; line-height: 1.15; font-weight: 850; }
+
+  .prep-card.urgent { border-color: #fecaca; background: linear-gradient(135deg, #fff, var(--danger-soft)); }
+  .prep-card.attention { border-color: #fde68a; background: linear-gradient(135deg, #fff, var(--soon-soft)); }
+  .prep-card.ready { border-color: #bbf7d0; background: linear-gradient(135deg, #fff, var(--ok-soft)); }
+
+  .prep-warning, .notice {
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: var(--warn-soft);
+    border: 1px solid #fed7aa;
+    color: #9a3412;
+    margin: 10px 0;
+    font-size: .9rem;
+  }
+
+  .agenda-controls {
+    display: flex;
+    gap: 10px;
+    align-items: end;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+  }
+
+  .agenda-day {
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .agenda-day h3 {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .agenda-range-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .agenda-range-buttons .small.active {
+    background: #d9e7ee;
+    color: #233142;
+    border-color: #b9ccd8;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+  }
+
+  .agenda-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .agenda-summary-card {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,.52);
+  }
+
+  .agenda-summary-card span {
+    display: block;
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 650;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+  }
+
+  .agenda-summary-card strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 1.55rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .agenda-section {
+    margin-top: 16px;
+  }
+
+  .agenda-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 10px;
+  }
+
+  .agenda-section-title h3 {
+    margin: 0;
+  }
+
+  .agenda-card-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .agenda-task-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--subject-color, var(--primary));
+    border-radius: 16px;
+    padding: 13px 14px;
+    background: rgba(255,255,255,.58);
+  }
+
+  .agenda-task-card.row-overdue { border-left-color: var(--danger); background: rgba(248,234,234,.55); }
+  .agenda-task-card.row-today { border-left-color: var(--warn); background: rgba(248,239,229,.62); }
+  .agenda-task-card.row-soon { background: rgba(247,241,223,.42); }
+
+  .agenda-task-main {
+    min-width: 0;
+  }
+
+  .agenda-task-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .agenda-task-title strong {
+    font-size: .98rem;
+  }
+
+  .agenda-task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .agenda-task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: flex-end;
+  }
+
+  .agenda-plan-box {
+    margin: 14px 0;
+    border: 1px solid #c7d8e2;
+    border-radius: 16px;
+    padding: 14px;
+    background: rgba(239,246,248,.62);
+  }
+
+  .agenda-plan-box .agenda-section-title { margin-bottom: 8px; }
+
+  .agenda-view-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .agenda-view-toggle .small.active {
+    background: #d9e7ee;
+    color: #233142;
+    border-color: #b9ccd8;
+  }
+
+  .agenda-task-card.prio-extrema-card {
+    border-color: #e5c3c3;
+    border-left-color: #8f3b3b;
+    background: rgba(248, 234, 234, .72);
+  }
+
+  .agenda-task-card.prio-alta-card {
+    border-color: #e7caca;
+    border-left-color: var(--danger);
+  }
+
+  .agenda-task-card.prio-media-card {
+    border-color: #e6d3b4;
+  }
+
+  .agenda-task-card.prio-baja-card {
+    border-color: #c8ddce;
+  }
+
+  .agenda-content.compact .agenda-card-list { gap: 6px; }
+  .agenda-content.compact .agenda-task-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+  .agenda-content.compact .agenda-task-title { margin-bottom: 2px; }
+  .agenda-content.compact .agenda-task-meta { font-size: .84rem; }
+  .agenda-content.compact .agenda-task-actions .small { padding: 6px 8px; font-size: .78rem; }
+
+  @media (max-width: 760px) {
+    .agenda-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .agenda-task-card { grid-template-columns: 1fr; }
+    .agenda-task-actions { justify-content: flex-start; }
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f7;
+  }
+
+  .toggle-row:last-child { border-bottom: 0; }
+  .toggle-row input[type="checkbox"] { width: 20px; height: 20px; }
+
+  .config-note {
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .danger-zone { border-color: #fecaca; background: #fffafa; }
+
+  .guide { line-height: 1.6; color: var(--ink-2); }
+  .guide h3 { background: var(--ink); color: #fff; padding: 12px 14px; border-radius: 12px; }
+
+  .aux-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 16px;
+  }
+
+  .soft-divider { height: 1px; background: var(--line); margin: 12px 0; }
+  .hide { display: none !important; }
+
+  @media (max-width: 1100px) {
+    .span-3, .span-4, .span-5, .span-6, .span-7 { grid-column: span 12; }
+    .action-panel, .compact-action-panel, .access-grid, .subject-grid, .prep-grid, .settings-grid, .aux-grid, .focus-layout { grid-template-columns: 1fr; }
+    .filters, .form-grid, .quick-grid { grid-template-columns: 1fr; }
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .toolbar { justify-content: flex-start; }
+  }
+
+  @media (max-width: 720px) {
+    .app { padding: 14px; }
+    .topbar { padding: 16px; border-radius: 18px; }
+    .tabs { overflow-x: auto; flex-wrap: nowrap; padding: 6px; border-radius: 15px; }
+    .tab { white-space: nowrap; }
+    .card { padding: 15px; border-radius: 16px; }
+    .visual-title { flex-direction: column; align-items: stretch; }
+    .mini-stats, .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media print {
+    .tabs, .toolbar, .filters, .no-print, button { display: none !important; }
+    body { background: white; }
+    .app { max-width: none; padding: 0; }
+    .topbar, .card, .subject-card, .prep-card, .settings-card, .agenda-day { box-shadow: none; border: 1px solid #ddd; }
+    .view { display: block !important; page-break-after: always; }
+  }
+
+
+  /* =========================
+     Tema visual cómodo/profesional
+     Objetivo: menos blanco puro, menos peso tipográfico y menor fatiga visual
+     ========================= */
+  :root {
+    --bg: #edf1f5;
+    --surface: #fbfaf7;
+    --surface-2: #f3f5f7;
+    --surface-3: #e7ebf0;
+    --ink: #1f2937;
+    --ink-2: #3f4b5f;
+    --muted: #6b7688;
+    --line: #d9e0e8;
+    --line-strong: #c3ccd8;
+    --primary: #355c7d;
+    --primary-2: #2f506d;
+    --primary-soft: #e9f0f5;
+    --accent: #4f7f78;
+    --danger: #9f3f3f;
+    --danger-soft: #f5eaea;
+    --warn: #9a6a2f;
+    --warn-soft: #f6efe4;
+    --soon: #8a6b2d;
+    --soon-soft: #f7f2e6;
+    --ok: #3f7652;
+    --ok-soft: #eaf2ec;
+    --info-soft: #f2f4f6;
+    --shadow-sm: 0 1px 2px rgba(31, 41, 55, .035);
+    --shadow: 0 8px 22px rgba(31, 41, 55, .055);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --focus-ring: 0 0 0 3px rgba(53, 92, 125, .16);
+  }
+
+  body {
+    background:
+      linear-gradient(180deg, #e9eef4 0%, var(--bg) 46%, #e8edf2 100%);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.52;
+  }
+
+  .app {
+    max-width: 1320px;
+    padding: 22px;
+  }
+
+  .topbar,
+  .tabs,
+  .card,
+  .subject-card,
+  .prep-card,
+  .settings-card,
+  .agenda-day,
+  .table-wrap {
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .topbar {
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: #fbfaf7;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--ink);
+    letter-spacing: -.018em;
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 2vw, 1.95rem);
+    font-weight: 720;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: clamp(1.12rem, 1.45vw, 1.35rem);
+    font-weight: 680;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  h4 { font-weight: 650; }
+
+  .sub, .muted {
+    color: var(--muted);
+  }
+
+  .sub {
+    font-size: .95rem;
+  }
+
+  button, .btn {
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: .88rem;
+    font-weight: 620;
+    background: var(--primary);
+    box-shadow: none;
+  }
+
+  button:hover, .btn:hover {
+    background: var(--primary-2);
+    transform: none;
+  }
+
+  button.secondary {
+    background: #fbfaf7;
+    color: var(--ink-2);
+    border-color: var(--line-strong);
+  }
+
+  button.secondary:hover {
+    background: #f0f3f6;
+    border-color: #b8c3cf;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    padding: 7px;
+    border-radius: 16px;
+    background: rgba(243, 245, 247, .94);
+    gap: 4px;
+  }
+
+  .tab {
+    color: #5e697b;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  .tab:hover {
+    background: #fbfaf7;
+    color: var(--ink-2);
+  }
+
+  .tab.active {
+    background: #dde7ef;
+    color: #23364a;
+    border-color: #c8d6e2;
+    box-shadow: inset 0 0 0 1px rgba(53, 92, 125, .08);
+  }
+
+  .grid { gap: 14px; }
+
+  .card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .card:hover { box-shadow: var(--shadow-sm); }
+
+  .focus-card {
+    background: linear-gradient(135deg, #fbfaf7 0%, #f3f5f7 100%);
+    border-color: #c8d6e2;
+  }
+
+  .focus-card::before {
+    height: 3px;
+    background: linear-gradient(90deg, #355c7d, #4f7f78);
+    opacity: .85;
+  }
+
+  .focus-main h2 {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 720;
+    line-height: 1.18;
+  }
+
+  .focus-side {
+    background: #f7f7f4;
+    border-color: var(--line);
+  }
+
+  .focus-side .big-number {
+    font-size: 2.35rem;
+    font-weight: 700;
+    letter-spacing: -.035em;
+  }
+
+  .metric {
+    min-height: 108px;
+    background: #fbfaf7;
+  }
+
+  .metric .label,
+  th,
+  label,
+  .mini-stat span,
+  .stat-pill span {
+    font-weight: 600;
+    letter-spacing: .045em;
+  }
+
+  .metric .value {
+    font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -.03em;
+  }
+
+  .progress {
+    height: 8px;
+    background: #dfe5eb;
+  }
+
+  .progress > div {
+    background: linear-gradient(90deg, #355c7d, #4f7f78);
+  }
+
+  .badge {
+    padding: 3px 8px;
+    font-size: .74rem;
+    font-weight: 620;
+  }
+
+  .prio-extrema { background: #8f3b3b; color: #fff; }
+  .prio-alta { background: #f1dfdf; color: #8f3b3b; border-color: #e7caca; }
+  .prio-media { background: #f3ead7; color: #7c5b25; border-color: #e5d3a8; }
+  .prio-baja { background: #e3eee7; color: #38664a; border-color: #c8ddce; }
+  .status-completado { background: #e3eee7; color: #38664a; border-color: #c8ddce; }
+  .status-pendiente { background: #f1dfdf; color: #8f3b3b; border-color: #e7caca; }
+  .status-encurso { background: #e2ebf2; color: #355c7d; border-color: #c8d6e2; }
+  .status-porver, .status-noiniciado { background: #e8ecef; color: #4b5563; border-color: #d3dae2; }
+
+  .due-overdue, .due-today, .due-ok {
+    font-weight: 620;
+  }
+
+  .linkish {
+    color: #355c7d;
+    font-weight: 620;
+  }
+
+  .action-box,
+  .access-tile,
+  .mini-stat,
+  .stat-pill,
+  .focus-side,
+  input,
+  select,
+  textarea {
+    background: #f7f7f4;
+  }
+
+  .access-tile strong {
+    font-size: .94rem;
+    font-weight: 650;
+  }
+
+  .access-tile span {
+    font-weight: 450;
+  }
+
+  .access-tile:hover {
+    background: #eef3f6;
+    border-color: #c8d6e2;
+  }
+
+  th, td {
+    padding: 9px 10px;
+  }
+
+  th {
+    background: #edf1f4;
+    color: #536072;
+    font-size: .72rem;
+  }
+
+  tbody tr:hover td { background: #f1f4f7; }
+  .row-overdue td { background: #f7eeee; }
+  .row-today td { background: #f7f0e6; }
+  .row-soon td { background: #f8f4e9; }
+
+  input, select, textarea {
+    border-color: #cbd5df;
+    color: var(--ink-2);
+  }
+
+  input:focus, select:focus, textarea:focus {
+    background: #fff;
+  }
+
+  .quick-card {
+    border-color: #c8ddce;
+    background: #f3f7f2;
+  }
+
+  .prep-card.urgent { border-color: #e7caca; background: #f7eeee; }
+  .prep-card.attention { border-color: #e5d3a8; background: #f8f4e9; }
+  .prep-card.ready { border-color: #c8ddce; background: #f3f7f2; }
+
+  .prep-warning, .notice {
+    background: #f7f0e6;
+    border-color: #e5d3a8;
+    color: #715321;
+  }
+
+  .config-note {
+    background: #e9f0f5;
+    border-color: #c8d6e2;
+    color: #2f506d;
+  }
+
+  .danger-zone { background: #f8eeee; border-color: #e7caca; }
+
+  .guide h3 {
+    background: #3d4a5c;
+    color: #f8fafc;
+    font-weight: 650;
+  }
+
+  .guide-section-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .guide-section {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255,255,255,.52);
+    padding: 13px 14px;
+  }
+
+  .guide-section h4 {
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .guide-section p {
+    margin: 7px 0 0;
+  }
+
+  @media (max-width: 900px) {
+    .guide-section-grid { grid-template-columns: 1fr; }
+  }
+
+  .soft-divider { background: #dce3ea; }
+
+
+
+  /* === Ajuste visual: paleta pálida, lectura cómoda y jerarquía por color === */
+  :root {
+    --bg: #edf3f7;
+    --surface: #fbfaf7;
+    --surface-2: #f4f6f4;
+    --surface-3: #e9eef1;
+    --ink: #233142;
+    --ink-2: #3f5164;
+    --muted: #6f7f8f;
+    --line: #d7e0e6;
+    --line-strong: #bdcbd5;
+    --primary: #526f8d;
+    --primary-2: #415d78;
+    --primary-soft: #e8f0f6;
+    --accent: #6f9187;
+    --accent-soft: #e8f2ef;
+    --danger: #9b4f55;
+    --danger-soft: #f8eaea;
+    --warn: #a36d3f;
+    --warn-soft: #f8efe5;
+    --soon: #8d7742;
+    --soon-soft: #f7f1df;
+    --ok: #527b63;
+    --ok-soft: #e8f1e9;
+    --info-soft: #edf3f7;
+    --shadow-sm: 0 1px 2px rgba(35, 49, 66, .045);
+    --shadow: 0 10px 28px rgba(35, 49, 66, .075);
+    --focus-ring: 0 0 0 4px rgba(82, 111, 141, .16);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 10% 0%, rgba(166, 191, 208, .42), transparent 30rem),
+      radial-gradient(circle at 90% 12%, rgba(206, 189, 154, .28), transparent 28rem),
+      linear-gradient(180deg, #eef4f7 0%, #e7eef3 100%);
+    color: var(--ink);
+    font-weight: 420;
+  }
+
+  h1, h2, h3, h4 { color: #1f2d3a; }
+  h1 { font-weight: 740; letter-spacing: -.028em; }
+  h2 { font-weight: 700; letter-spacing: -.018em; }
+  h3 { font-weight: 690; letter-spacing: -.012em; }
+  h4 { font-weight: 670; }
+  .sub, .muted { color: var(--muted); }
+
+  .topbar, .tabs, .card, .subject-card, .prep-card, .settings-card, .agenda-day {
+    background: rgba(251, 250, 247, .88);
+    border-color: rgba(197, 209, 217, .9);
+    box-shadow: 0 10px 24px rgba(35, 49, 66, .055);
+  }
+
+  .topbar {
+    background:
+      linear-gradient(135deg, rgba(251,250,247,.95), rgba(239,246,248,.95));
+  }
+
+  .tabs {
+    background: rgba(235, 242, 247, .78);
+  }
+
+  .tab {
+    color: #596b7b;
+    font-weight: 560;
+  }
+
+  .tab:hover {
+    background: rgba(251,250,247,.82);
+    color: #273747;
+  }
+
+  .tab.active {
+    background: #d9e7ee;
+    color: #233142;
+    border-color: #b9ccd8;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 5px 14px rgba(35, 49, 66, .06);
+  }
+
+  button, .btn {
+    background: var(--primary);
+    font-weight: 650;
+    box-shadow: 0 7px 14px rgba(65, 93, 120, .14);
+  }
+
+  button:hover, .btn:hover { background: var(--primary-2); }
+  button.secondary, .btn.secondary {
+    background: rgba(251,250,247,.9);
+    color: #33475a;
+    border-color: #bfd0dc;
+    box-shadow: none;
+  }
+  button.secondary:hover, .btn.secondary:hover { background: #eef5f7; }
+
+  .card { padding: 17px; }
+  .focus-card {
+    background:
+      linear-gradient(135deg, rgba(251,250,247,.96) 0%, rgba(239,246,248,.95) 58%, rgba(236,243,235,.95) 100%);
+    border-color: #bdd4dd;
+  }
+  .focus-card::before {
+    height: 3px;
+    background: linear-gradient(90deg, #7e9bb3, #7ca08f, #c2a675);
+  }
+  .focus-main h2 { font-weight: 720; }
+  .focus-side {
+    background: rgba(246, 248, 246, .86);
+    border-color: #d4dee4;
+  }
+  .focus-side .big-number,
+  .metric .value,
+  .mini-stat strong,
+  .stat-pill strong {
+    font-weight: 700;
+    color: #1f2d3a;
+  }
+
+  .metric {
+    min-height: 104px;
+    background: linear-gradient(180deg, rgba(251,250,247,.95), rgba(246,248,246,.95));
+  }
+  .metric .label, .mini-stat span, .stat-pill span {
+    color: #748292;
+    font-weight: 650;
+    letter-spacing: .045em;
+  }
+  .metric .value { font-size: clamp(1.45rem, 2vw, 1.95rem); }
+
+  .progress { height: 8px; background: #e1e8eb; }
+  .progress > div { background: linear-gradient(90deg, #6f8ca5, #7fa28e, #c1a86f); }
+
+  .badge {
+    font-weight: 620;
+    border-radius: 999px;
+    padding: 3px 8px;
+  }
+  .prio-extrema { background: #b06a70; color: #fff; }
+  .prio-alta { background: #f3dddd; color: #8e4449; border-color: #e5c3c3; }
+  .prio-media { background: #f5ead6; color: #8a6136; border-color: #e6d3b4; }
+  .prio-baja { background: #e3eee4; color: #4f765f; border-color: #c9dccd; }
+  .status-completado { background: #e3eee4; color: #4f765f; border-color: #c9dccd; }
+  .status-pendiente { background: #f3dddd; color: #8e4449; border-color: #e5c3c3; }
+  .status-encurso { background: #e3edf5; color: #496d8c; border-color: #c8d9e6; }
+  .status-porver, .status-noiniciado { background: #edf0ef; color: #5f6d77; border-color: #d7dfdf; }
+
+  .subject-card, .prep-card {
+    position: relative;
+    overflow: hidden;
+    border-color: var(--subject-border, #d2dde3);
+    background:
+      linear-gradient(180deg, rgba(251,250,247,.96), rgba(251,250,247,.9)),
+      var(--subject-bg, #f5f7f6);
+  }
+  .subject-card::before, .prep-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 6px;
+    background: var(--subject-accent, #8aa2b5);
+    opacity: .72;
+  }
+  .subject-head, .prep-head { padding-left: 4px; }
+  .subject-head h3::before, .prep-head h3::before {
+    content: "";
+    display: inline-block;
+    width: .72rem;
+    height: .72rem;
+    border-radius: 999px;
+    margin-right: .48rem;
+    background: var(--subject-accent, #8aa2b5);
+    box-shadow: 0 0 0 4px var(--subject-chip, rgba(138,162,181,.16));
+    vertical-align: -1px;
+  }
+  .subject-card .btn, .prep-card .btn {
+    background: var(--subject-accent, var(--primary));
+    color: #fff;
+    border-color: transparent;
+  }
+  .subject-card .btn:hover, .prep-card .btn:hover { filter: brightness(.95); }
+  .subject-card .progress > div, .prep-card .progress > div {
+    background: linear-gradient(90deg, var(--subject-accent, #7e9bb3), var(--subject-accent-2, #7fa28e));
+  }
+  .subject-card .mini-stat, .prep-card .stat-pill {
+    background: rgba(255,255,255,.48);
+    border-color: var(--subject-border, #d2dde3);
+  }
+
+  .subject-section-title {
+    margin: 12px 0 7px;
+    color: #3f5164;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+  }
+
+  .subject-filosofia { --subject-accent:#8d7fb0; --subject-accent-2:#b8a9d6; --subject-bg:#f1edf7; --subject-border:#d8d0e9; --subject-chip:rgba(141,127,176,.18); }
+  .subject-sociologia { --subject-accent:#6c9f8a; --subject-accent-2:#9dc8b4; --subject-bg:#eaf4ee; --subject-border:#c7dfd1; --subject-chip:rgba(108,159,138,.18); }
+  .subject-elementos { --subject-accent:#b99861; --subject-accent-2:#dbc691; --subject-bg:#f5efdf; --subject-border:#e2d2ab; --subject-chip:rgba(185,152,97,.18); }
+  .subject-penal-1 { --subject-accent:#a66e72; --subject-accent-2:#cf9a9e; --subject-bg:#f5e9e9; --subject-border:#e1c6c8; --subject-chip:rgba(166,110,114,.18); }
+  .subject-logica { --subject-accent:#6f9bb5; --subject-accent-2:#a3c4d5; --subject-bg:#e9f2f6; --subject-border:#c5dbe6; --subject-chip:rgba(111,155,181,.18); }
+
+  .mini-stats, .stat-strip { gap: 8px; }
+  .mini-stat, .stat-pill { padding: 10px 11px; }
+  .mini-stat span, .stat-pill span { font-size: .72rem; }
+  .mini-stat strong, .stat-pill strong { font-size: 1rem; line-height: 1.1; }
+
+  .table-wrap { background: rgba(255,255,255,.42); border-color: #d4dee4; }
+  table { color: #35485a; }
+  .compact-table { min-width: 0; }
+  .subject-card .compact-table, .prep-card .compact-table { min-width: 100%; table-layout: auto; }
+  .subject-card th, .subject-card td, .prep-card th, .prep-card td { padding: 8px 10px; }
+  th {
+    background: rgba(232, 239, 242, .8);
+    color: #526477;
+    font-weight: 650;
+    letter-spacing: .055em;
+  }
+  tbody tr:hover td { background: rgba(238, 245, 247, .55); }
+  .row-overdue td { background: rgba(248, 234, 234, .55); }
+  .row-today td { background: rgba(248, 239, 229, .65); }
+  .row-soon td { background: rgba(247, 241, 223, .55); }
+
+  .access-tile {
+    background: linear-gradient(180deg, rgba(251,250,247,.95), rgba(239,246,248,.92));
+    border-color: #c9d8e1;
+  }
+  .access-tile strong { font-weight: 670; color: #263747; }
+
+  input, select, textarea {
+    background: rgba(255,255,255,.72);
+    border-color: #c5d2da;
+    color: #263747;
+  }
+
+  .notice, .prep-warning {
+    background: rgba(239,246,248,.72);
+    border-color: #c7d8e2;
+    color: #405366;
+  }
+
+  .due-overdue, .due-today, .due-ok { font-weight: 650; }
+
+  @media (max-width: 780px) {
+    .subject-card::before, .prep-card::before { width: 4px; }
+  }
+
+
+  /* Submenú de materias: permite ver todas o una materia puntual sin salir de la solapa */
+  .subject-submenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 14px 0 16px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255,255,255,.42);
+  }
+  .subject-submenu-label {
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 650;
+    margin-right: 2px;
+  }
+  .subject-filter-btn {
+    background: rgba(251,250,247,.9);
+    color: var(--ink-2);
+    border-color: var(--line-strong);
+    box-shadow: none;
+  }
+  .subject-filter-btn.active {
+    background: #d9e7ee;
+    color: #233142;
+    border-color: #b9ccd8;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+  }
+  .subject-filter-summary {
+    margin: -6px 0 14px;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  @media (max-width: 720px) {
+    .subject-submenu { align-items: stretch; }
+    .subject-submenu-label { width: 100%; }
+    .subject-filter-btn { flex: 1 1 auto; }
+  }
+
+
+
+  .task-link-button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--link, #426987);
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    font-weight: 560;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .task-link-button:hover { color: var(--link-hover, #254e6c); }
+  .material-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .folder-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(32, 42, 54, .42);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .folder-modal {
+    width: min(760px, 96vw);
+    max-height: 86vh;
+    overflow: auto;
+    background: var(--card, #f8f7f2);
+    border: 1px solid var(--line, #c9d6df);
+    border-radius: 18px;
+    box-shadow: 0 18px 60px rgba(24, 38, 55, .22);
+    padding: 22px;
+  }
+  .folder-modal h3 { margin: 0 0 8px; }
+  .folder-modal-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .folder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line, #c9d6df);
+    border-radius: 12px;
+    background: rgba(255,255,255,.42);
+  }
+  .folder-item span { overflow-wrap: anywhere; }
+
+  /* Selector de archivos locales para enlaces de material */
+  .link-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .link-picker input { width: 100%; }
+  .link-picker .small { white-space: nowrap; }
+  .field-help {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .summary-open { display: none; }
+  .advanced-panel[open] .summary-closed { display: none; }
+  .advanced-panel[open] .summary-open { display: inline; }
+  .detail-action-help {
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .material-tools {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+    background: rgba(255,255,255,.48);
+  }
+  .material-tools strong { font-weight: 650; }
+  .row-link-picker {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) auto;
+    gap: 6px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .row-link-picker input { margin-top: 0 !important; min-width: 120px; }
+
+  .material-picker-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .books-path-input { min-width: 280px; }
+  @media (max-width: 760px) {
+    .link-picker, .row-link-picker { grid-template-columns: 1fr; }
+  }
+
+
+  /* Estados vacíos para plantilla compartible: limpia, pero guiada */
+  .empty-state {
+    display: grid;
+    gap: 10px;
+    padding: 18px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface));
+    color: var(--ink-2);
+  }
+  .empty-state h4 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .empty-state p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .empty-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .action-panel > .empty-state,
+  .prep-grid > .empty-state,
+  .subject-grid > .empty-state {
+    grid-column: 1 / -1;
+  }
+  td .empty-state {
+    margin: 4px 0;
+  }
+
+
+  /* Detalle: vista tipo ficha cómoda, con campos separados */
+  #detalle .table-wrap {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  #detailTable {
+    min-width: 0;
+    border-collapse: separate;
+    border-spacing: 0 22px;
+  }
+  #detailTable thead { display: none; }
+  #detailTable tbody tr { display: table-row; }
+  #detailTable tbody td.detail-card-cell {
+    padding: 0;
+    border: 0;
+    background: transparent !important;
+    text-decoration: none;
+  }
+  .detail-card-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 174px;
+    gap: 24px;
+    padding: 22px 22px 22px 24px;
+    border: 1px solid var(--line);
+    border-left: 7px solid var(--subject-color, var(--primary-muted));
+    border-radius: 22px;
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--subject-color, #dbeafe) 8%, transparent), transparent 36%),
+      var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+  .detail-card-row.completed-card {
+    opacity: .80;
+    background: var(--surface-2);
+  }
+  .detail-card-row.archived-card { opacity: .58; }
+  .detail-card-main {
+    min-width: 0;
+    display: grid;
+    gap: 18px;
+  }
+  .detail-grid-top {
+    display: grid;
+    grid-template-columns: minmax(190px, .8fr) minmax(110px, .32fr) minmax(320px, 1.5fr);
+    gap: 16px;
+    align-items: end;
+  }
+  .detail-grid-meta {
+    display: grid;
+    grid-template-columns: minmax(135px, .7fr) minmax(135px, .7fr) minmax(170px, .8fr) minmax(120px, .5fr) minmax(120px, .5fr);
+    gap: 16px;
+    align-items: end;
+  }
+  .detail-material-panel {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid color-mix(in srgb, var(--subject-color, #dbeafe) 35%, var(--line));
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--subject-color, #dbeafe) 9%, rgba(255,255,255,.74));
+  }
+  .detail-material-panel .detail-field > span {
+    color: var(--ink-2);
+  }
+  .detail-notes-panel {
+    display: grid;
+    gap: 10px;
+  }
+  .detail-field {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+  }
+  .detail-field > span {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 650;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+  .detail-card-row input,
+  .detail-card-row select {
+    width: 100%;
+    min-height: 46px;
+    background: rgba(255,255,255,.78);
+  }
+  .detail-card-row .row-link-picker {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    margin-top: 0;
+  }
+  .detail-card-row .row-link-picker input {
+    min-width: 0;
+  }
+  .material-action-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .material-action-row .small {
+    min-width: 86px;
+    padding-inline: 12px;
+    white-space: nowrap;
+  }
+  .detail-card-side {
+    width: 174px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .detail-due-box {
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255,255,255,.64);
+    font-size: .9rem;
+  }
+  .detail-due-box strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink-2);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .detail-card-actions {
+    display: grid;
+    gap: 8px;
+  }
+  .detail-card-actions button { width: 100%; }
+  .detail-note-hint {
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.35;
+  }
+
+  .float-top-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 90;
+    width: auto;
+    min-width: 112px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(70, 98, 124, .28);
+    background: rgba(72, 104, 132, .92);
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(32, 47, 64, .22);
+    font-weight: 700;
+  }
+  .float-top-btn:hover { transform: translateY(-1px); background: rgba(58, 86, 112, .96); }
+
+  @media (max-width: 1180px) {
+    .detail-card-row { grid-template-columns: 1fr; }
+    .detail-card-side { width: auto; grid-template-columns: minmax(150px, 1fr) repeat(4, minmax(110px, auto)); align-items: end; }
+    .detail-grid-top,
+    .detail-grid-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .detail-card-row { padding: 16px; border-radius: 18px; gap: 16px; }
+    .detail-grid-top,
+    .detail-grid-meta,
+    .detail-card-side,
+    .detail-card-row .row-link-picker { grid-template-columns: 1fr; }
+    .material-action-row { flex-wrap: wrap; }
+    .float-top-btn { right: 14px; bottom: 14px; min-width: 96px; padding: 10px 13px; }
+  }
+
+
+  .settings-block { display: grid; gap: 12px; }
+  .checkline { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-weight: 500; }
+  .inline-setting, .full-setting { display: grid; gap: 6px; color: var(--muted); font-weight: 600; }
+  .inline-setting input, .full-setting textarea { width: 100%; }
+  .soft-separator { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+  .subject-chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .subject-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid color-mix(in srgb, var(--subject-color), white 55%); background: color-mix(in srgb, var(--subject-color), white 86%); border-radius: 999px; color: var(--ink-2); font-weight: 600; }
+  .subject-chip button { border: 0; background: transparent; color: var(--ink-2); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; box-shadow: none; }
+  .add-subject-row { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(220px, 1.4fr) auto; gap: 10px; align-items: end; }
+  .term-start-panel textarea { resize: vertical; min-height: 120px; }
+  @media (max-width: 800px) { .add-subject-row { grid-template-columns: 1fr; } }
+
+
+  /* Navegación de tareas en Inicio */
+  .focus-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  @media (max-width: 720px) {
+    .focus-nav { justify-content: flex-start; }
+  }
+
+
+  /* Fechas adicionales de exámenes */
+  .extra-exam-list {
+    display: grid;
+    gap: 8px;
+    min-width: 270px;
+  }
+  .extra-exam-row {
+    display: grid;
+    grid-template-columns: minmax(110px, .9fr) minmax(135px, 1fr) auto;
+    gap: 6px;
+    align-items: center;
+  }
+  .extra-exam-row input {
+    min-height: 38px;
+    padding: 7px 9px;
+  }
+  .extra-exam-empty {
+    color: var(--muted);
+    font-size: .86rem;
+  }
+  @media (max-width: 760px) {
+    .extra-exam-row { grid-template-columns: 1fr; }
+  }
+
+
+  /* Mejoras UX: primer uso, guardado, secciones y deshacer */
+  .save-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 650;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+  .save-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--ok);
+    opacity: .75;
+  }
+  .setup-card {
+    border-color: #b9ccd8;
+    background: linear-gradient(135deg, rgba(251,250,247,.96), rgba(239,246,248,.94));
+  }
+  .setup-steps {
+    margin: 10px 0 0;
+    padding-left: 20px;
+    color: var(--ink-2);
+  }
+  .setup-steps li { margin: 6px 0; }
+  details.settings-card {
+    padding: 0;
+    overflow: hidden;
+  }
+  details.settings-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  details.settings-card > summary::-webkit-details-marker { display: none; }
+  details.settings-card > summary::after {
+    content: "Abrir";
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 650;
+  }
+  details.settings-card[open] > summary {
+    border-bottom: 1px solid var(--line);
+    background: rgba(239,246,248,.6);
+  }
+  details.settings-card[open] > summary::after { content: "Cerrar"; }
+  .settings-card-body {
+    padding: 16px 18px 18px;
+    display: grid;
+    gap: 12px;
+  }
+  .material-status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .material-status-item {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255,255,255,.5);
+    padding: 10px 11px;
+  }
+  .material-status-item strong { display: block; margin-bottom: 3px; }
+  .material-status-item span { color: var(--muted); font-size: .84rem; }
+  .dashboard-status-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .dashboard-status-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255,255,255,.56);
+    padding: 11px 12px;
+  }
+  .dashboard-status-item span {
+    display: block;
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 650;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .dashboard-status-item strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--ink);
+    font-size: 1.05rem;
+  }
+  .danger-actions-box {
+    border: 1px solid #e7caca;
+    border-radius: 14px;
+    padding: 12px;
+    background: rgba(248,238,238,.7);
+  }
+  .danger-actions-box h4 { margin: 0 0 6px; }
+  .danger-actions-box p { margin: 0 0 10px; }
+  @media (max-width: 980px) { .dashboard-status-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .dashboard-status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .snackbar {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(24px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: min(620px, calc(100vw - 28px));
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(31, 45, 58, .96);
+    color: #fff;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, .28);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .snackbar.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+  .snackbar button {
+    background: #fff;
+    color: #233142;
+    border-color: rgba(255,255,255,.75);
+    box-shadow: none;
+    padding: 7px 10px;
+  }
+  @media (max-width: 800px) {
+    .material-status-grid { grid-template-columns: 1fr; }
+    .save-status { width: 100%; margin: 0 0 8px; }
+  }
+
+
+  /* === Tema claro / oscuro ===
+     Modo oscuro completo: usa variables y ajustes específicos para evitar parches claros. */
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #162032;
+    --surface-2: #1d293b;
+    --surface-3: #29364a;
+    --ink: #e5edf6;
+    --ink-2: #c8d3df;
+    --muted: #97a6b8;
+    --line: #344257;
+    --line-strong: #4b5d76;
+    --primary: #83add2;
+    --primary-2: #a0c3e2;
+    --primary-soft: #20354d;
+    --accent: #91b8aa;
+    --accent-soft: #17372f;
+    --danger: #f0a4aa;
+    --danger-soft: #3a2229;
+    --warn: #e7bd82;
+    --warn-soft: #392b1d;
+    --soon: #dfc67d;
+    --soon-soft: #342c1c;
+    --ok: #9dd3ad;
+    --ok-soft: #1f3528;
+    --info-soft: #172536;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .28);
+    --shadow: 0 18px 44px rgba(0, 0, 0, .34);
+    --focus-ring: 0 0 0 4px rgba(131, 173, 210, .22);
+  }
+
+  [data-theme="dark"] body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(83, 120, 158, .20), transparent 30rem),
+      radial-gradient(circle at 88% 12%, rgba(125, 98, 55, .13), transparent 28rem),
+      linear-gradient(180deg, #0d1424 0%, #111827 100%);
+    color: var(--ink);
+  }
+
+  [data-theme="dark"] .topbar,
+  [data-theme="dark"] .tabs,
+  [data-theme="dark"] .card,
+  [data-theme="dark"] .subject-card,
+  [data-theme="dark"] .prep-card,
+  [data-theme="dark"] .settings-card,
+  [data-theme="dark"] .agenda-day,
+  [data-theme="dark"] .table-wrap {
+    background: rgba(22, 32, 50, .92);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  [data-theme="dark"] .topbar {
+    background: linear-gradient(135deg, rgba(22,32,50,.96), rgba(16,42,55,.90));
+  }
+
+  [data-theme="dark"] h1,
+  [data-theme="dark"] h2,
+  [data-theme="dark"] h3,
+  [data-theme="dark"] h4,
+  [data-theme="dark"] .metric .value,
+  [data-theme="dark"] .mini-stat strong,
+  [data-theme="dark"] .stat-pill strong,
+  [data-theme="dark"] .dashboard-status-item strong {
+    color: var(--ink);
+  }
+
+  [data-theme="dark"] .sub,
+  [data-theme="dark"] .muted,
+  [data-theme="dark"] label,
+  [data-theme="dark"] .metric .label,
+  [data-theme="dark"] .mini-stat span,
+  [data-theme="dark"] .stat-pill span,
+  [data-theme="dark"] .dashboard-status-item span,
+  [data-theme="dark"] .subject-filter-summary,
+  [data-theme="dark"] .subject-submenu-label,
+  [data-theme="dark"] .field-help,
+  [data-theme="dark"] .extra-exam-empty {
+    color: var(--muted);
+  }
+
+  [data-theme="dark"] button,
+  [data-theme="dark"] .btn {
+    background: #486d91;
+    color: #f8fafc;
+    border-color: rgba(160,195,226,.12);
+    box-shadow: none;
+  }
+
+  [data-theme="dark"] button:hover,
+  [data-theme="dark"] .btn:hover {
+    background: #5f87ad;
+  }
+
+  [data-theme="dark"] button.secondary,
+  [data-theme="dark"] .btn.secondary,
+  [data-theme="dark"] .subject-filter-btn,
+  [data-theme="dark"] .agenda-range-buttons .small,
+  [data-theme="dark"] .agenda-view-toggle .small {
+    background: rgba(29,41,59,.96);
+    color: var(--ink-2);
+    border-color: var(--line-strong);
+  }
+
+  [data-theme="dark"] button.secondary:hover,
+  [data-theme="dark"] .btn.secondary:hover,
+  [data-theme="dark"] .subject-filter-btn:hover {
+    background: rgba(42,56,77,.98);
+    color: var(--ink);
+  }
+
+  [data-theme="dark"] button.danger,
+  [data-theme="dark"] .danger {
+    background: #8f3b46;
+    color: #fff;
+    border-color: #a8515c;
+  }
+
+  [data-theme="dark"] .tab {
+    color: #a7b4c5;
+  }
+  [data-theme="dark"] .tab:hover {
+    background: rgba(29, 41, 59, .9);
+    color: var(--ink);
+  }
+  [data-theme="dark"] .tab.active,
+  [data-theme="dark"] .subject-filter-btn.active,
+  [data-theme="dark"] .agenda-range-buttons .small.active,
+  [data-theme="dark"] .agenda-view-toggle .small.active {
+    background: #314a66;
+    color: #f2f7fb;
+    border-color: #5f7f9f;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
+  }
+
+  [data-theme="dark"] .focus-card {
+    background: linear-gradient(135deg, rgba(22,32,50,.98) 0%, rgba(17,39,54,.94) 58%, rgba(22,48,39,.88) 100%);
+    border-color: #3b5870;
+  }
+  [data-theme="dark"] .focus-side,
+  [data-theme="dark"] .metric,
+  [data-theme="dark"] .action-box,
+  [data-theme="dark"] .access-tile,
+  [data-theme="dark"] .mini-stat,
+  [data-theme="dark"] .stat-pill,
+  [data-theme="dark"] .agenda-summary-card,
+  [data-theme="dark"] .agenda-task-card,
+  [data-theme="dark"] .agenda-plan-box,
+  [data-theme="dark"] .dashboard-status-item,
+  [data-theme="dark"] .material-status-item,
+  [data-theme="dark"] .guide-section,
+  [data-theme="dark"] .folder-item,
+  [data-theme="dark"] .detail-due-box,
+  [data-theme="dark"] .detail-material-panel,
+  [data-theme="dark"] .material-tools,
+  [data-theme="dark"] .setup-card,
+  [data-theme="dark"] .config-note,
+  [data-theme="dark"] .notice,
+  [data-theme="dark"] .prep-warning {
+    background: rgba(29, 41, 59, .78);
+    border-color: var(--line);
+    color: var(--ink-2);
+  }
+
+  [data-theme="dark"] .access-tile:hover {
+    background: rgba(45, 62, 84, .96);
+    border-color: #5f7f9f;
+  }
+
+  [data-theme="dark"] input,
+  [data-theme="dark"] select,
+  [data-theme="dark"] textarea {
+    background: rgba(15, 23, 42, .88);
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  [data-theme="dark"] input::placeholder,
+  [data-theme="dark"] textarea::placeholder {
+    color: #7f8fa3;
+  }
+  [data-theme="dark"] input:focus,
+  [data-theme="dark"] select:focus,
+  [data-theme="dark"] textarea:focus {
+    background: #111c2e;
+    border-color: #85aed0;
+  }
+
+  [data-theme="dark"] .table-wrap {
+    background: rgba(15, 23, 42, .38);
+  }
+  [data-theme="dark"] table {
+    color: var(--ink-2);
+  }
+  [data-theme="dark"] th {
+    background: #1c2a3e;
+    color: #aebaca;
+  }
+  [data-theme="dark"] td {
+    border-bottom-color: var(--line);
+  }
+  [data-theme="dark"] tbody tr:hover td {
+    background: rgba(45, 62, 84, .45);
+  }
+  [data-theme="dark"] .row-overdue td,
+  [data-theme="dark"] .agenda-task-card.row-overdue {
+    background: rgba(80, 37, 45, .55);
+  }
+  [data-theme="dark"] .row-today td,
+  [data-theme="dark"] .agenda-task-card.row-today {
+    background: rgba(78, 56, 30, .55);
+  }
+  [data-theme="dark"] .row-soon td,
+  [data-theme="dark"] .agenda-task-card.row-soon {
+    background: rgba(61, 55, 32, .45);
+  }
+  [data-theme="dark"] .completed-row td {
+    color: #8897aa;
+    text-decoration-color: rgba(136,151,170,.65);
+  }
+  [data-theme="dark"] .archived-row {
+    opacity: .58;
+    background: rgba(29, 41, 59, .72);
+  }
+
+  [data-theme="dark"] .prio-extrema { background: #99404b; color: #fff; }
+  [data-theme="dark"] .prio-alta { background: #43262d; color: #f4adb3; border-color: #70424a; }
+  [data-theme="dark"] .prio-media { background: #403320; color: #eac98b; border-color: #6a5834; }
+  [data-theme="dark"] .prio-baja { background: #203b2b; color: #a6d8b5; border-color: #41664c; }
+  [data-theme="dark"] .status-completado { background: #203b2b; color: #a6d8b5; border-color: #41664c; }
+  [data-theme="dark"] .status-pendiente { background: #43262d; color: #f4adb3; border-color: #70424a; }
+  [data-theme="dark"] .status-encurso { background: #21364d; color: #aac9e8; border-color: #456685; }
+  [data-theme="dark"] .status-porver,
+  [data-theme="dark"] .status-noiniciado { background: #263346; color: #b6c2d1; border-color: #3f5166; }
+  [data-theme="dark"] .due-overdue { color: #f0a4aa; }
+  [data-theme="dark"] .due-today { color: #e7bd82; }
+  [data-theme="dark"] .due-ok { color: #9dd3ad; }
+  [data-theme="dark"] .linkish,
+  [data-theme="dark"] .task-link-button {
+    color: #9dc5e8;
+  }
+  [data-theme="dark"] .task-link-button:hover {
+    color: #bddaf2;
+  }
+
+  [data-theme="dark"] .subject-card,
+  [data-theme="dark"] .prep-card {
+    border-color: color-mix(in srgb, var(--subject-accent, #7e9bb3) 42%, var(--line));
+    background:
+      linear-gradient(180deg, rgba(22,32,50,.96), rgba(22,32,50,.88)),
+      color-mix(in srgb, var(--subject-bg, #1d293b) 26%, #111827);
+  }
+  [data-theme="dark"] .subject-card .btn,
+  [data-theme="dark"] .prep-card .btn {
+    color: #f8fafc;
+    filter: saturate(.95);
+  }
+  [data-theme="dark"] .subject-card .mini-stat,
+  [data-theme="dark"] .prep-card .stat-pill {
+    background: rgba(15,23,42,.44);
+    border-color: color-mix(in srgb, var(--subject-accent, #7e9bb3) 34%, var(--line));
+  }
+  [data-theme="dark"] .subject-section-title {
+    color: #a7b4c5;
+  }
+  [data-theme="dark"] .subject-submenu {
+    background: rgba(15,23,42,.40);
+    border-color: var(--line);
+  }
+
+  [data-theme="dark"] .agenda-task-card.prio-extrema-card {
+    background: rgba(80, 37, 45, .70);
+    border-color: #70424a;
+    border-left-color: #f0a4aa;
+  }
+  [data-theme="dark"] .agenda-task-card.prio-alta-card {
+    border-color: #70424a;
+    border-left-color: #f0a4aa;
+  }
+  [data-theme="dark"] .agenda-task-card.prio-media-card {
+    border-color: #6a5834;
+  }
+  [data-theme="dark"] .agenda-task-card.prio-baja-card {
+    border-color: #41664c;
+  }
+
+  [data-theme="dark"] .detail-card-row {
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--subject-color, #7e9bb3) 14%, transparent), transparent 36%),
+      var(--surface);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  [data-theme="dark"] .detail-card-row.completed-card {
+    background: #1a2536;
+  }
+  [data-theme="dark"] .detail-field > span,
+  [data-theme="dark"] .detail-material-panel .detail-field > span {
+    color: #a7b4c5;
+  }
+
+  [data-theme="dark"] details.settings-card[open] > summary,
+  [data-theme="dark"] .advanced-panel[open] > summary {
+    background: rgba(29,41,59,.90);
+    border-bottom-color: var(--line);
+  }
+  [data-theme="dark"] .danger-zone,
+  [data-theme="dark"] .danger-actions-box {
+    background: rgba(62, 31, 37, .76);
+    border-color: #70424a;
+  }
+  [data-theme="dark"] .guide h3 {
+    background: #26364a;
+    color: var(--ink);
+  }
+  [data-theme="dark"] .folder-modal-backdrop {
+    background: rgba(2, 6, 23, .70);
+  }
+  [data-theme="dark"] .folder-modal {
+    background: #162032;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+
+  [data-theme="dark"] .empty-state {
+    background: rgba(31, 45, 64, .74);
+    border-color: #4b5f78;
+    color: var(--ink-2);
+  }
+  [data-theme="dark"] .empty-state h4 {
+    color: var(--ink);
+  }
+  [data-theme="dark"] .empty-state p {
+    color: var(--muted);
+  }
+
+  [data-theme="dark"] .progress {
+    background: #2a3749;
+  }
+  [data-theme="dark"] .progress > div {
+    background: linear-gradient(90deg, #7aa7cf, #8fc4a8, #d0b56e);
+  }
+  [data-theme="dark"] .save-status::before {
+    background: var(--ok);
+  }
+  [data-theme="dark"] .snackbar {
+    background: rgba(229,237,246,.96);
+    color: #162032;
+  }
+  [data-theme="dark"] .snackbar button {
+    background: #162032;
+    color: #f8fafc;
+    border-color: #344257;
+  }
+
+  @media print {
+    [data-theme="dark"] body,
+    [data-theme="dark"] .topbar,
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .subject-card,
+    [data-theme="dark"] .prep-card,
+    [data-theme="dark"] .settings-card,
+    [data-theme="dark"] .agenda-day {
+      background: #fff !important;
+      color: #111 !important;
+    }
+  }
+
+
+
+  /* Ajuste puntual: número de días restantes visible en modo oscuro */
+  [data-theme="dark"] .focus-side .big-number {
+    color: #f8fafc;
+    opacity: 1;
+  }
+  [data-theme="dark"] .focus-side strong {
+    color: #f8fafc;
+  }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div>
+      <h1>Tablero de Actividades Académicas</h1>
+      <p class="sub">Vista diaria de estudio: prioridades, agenda, materias, exámenes y detalle editable en un solo lugar.</p>
+    </div>
+    <div class="toolbar toolbar-minimal no-print">
+      <span id="saveStatus" class="save-status" title="Los cambios se guardan en este navegador. Para una copia externa, exportá un JSON.">Guardado local automático</span>
+      <button id="themeToggle" class="secondary" type="button" onclick="toggleTheme()" title="Cambiar entre tema claro y tema oscuro">Modo oscuro</button>
+      <button class="secondary" onclick="showView('configuracion')">Ajustes</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-view="inicio" onclick="showView('inicio')">Inicio</button>
+    <button class="tab" data-view="semana" onclick="showView('semana')">Agenda</button>
+    <button class="tab" data-view="materias" onclick="showView('materias')">Materias</button>
+    <button class="tab" data-view="preparacion" onclick="showView('preparacion')">Exámenes</button>
+    <button class="tab" data-view="radar" onclick="showView('radar')">Radar</button>
+    <button class="tab" data-view="detalle" onclick="showView('detalle')">Detalle</button>
+    <button class="tab" data-view="configuracion" onclick="showView('configuracion')">Configuración</button>
+  </div>
+
+  <section id="inicio" class="view active">
+    <div class="grid home-grid">
+      <div class="card span-12 focus-card main-focus">
+        <div class="visual-title compact-title">
+          <div>
+            <h2>Inicio</h2>
+            <p class="muted">Resumen rápido del tablero. Usá esta pantalla para ver el estado general y decidir por dónde empezar.</p>
+          </div>
+          <div class="focus-nav no-print">
+            <button class="secondary small" onclick="previousFocusTask()">Tarea anterior</button>
+            <button class="secondary small" onclick="nextFocusTask()">Siguiente tarea</button>
+          </div>
+        </div>
+        <div id="focusMode"></div>
+      </div>
+
+      <div class="card span-3 metric"><span class="label">Total</span><span id="mTotal" class="value">0</span></div>
+      <div class="card span-3 metric"><span class="label">Completadas</span><span id="mDone" class="value">0</span></div>
+      <div class="card span-3 metric"><span class="label">Pendientes</span><span id="mPending" class="value">0</span></div>
+      <div class="card span-3 metric">
+        <span class="label">Avance</span>
+        <span id="mPct" class="value">0%</span>
+        <div class="progress"><div id="progressBar"></div></div>
+        <small id="metricsHint" class="muted"></small>
+      </div>
+
+      <div class="card span-12 action-summary-card">
+        <div class="visual-title compact-title">
+          <div>
+            <h3>Alertas importantes</h3>
+            <p class="muted">Resumen breve de lo urgente. La planificación completa está en Agenda y el listado general en Radar.</p>
+          </div>
+          <button class="secondary small no-print" onclick="showView('radar')">Ver radar completo</button>
+        </div>
+        <div id="actionNow" class="action-panel compact-action-panel"></div>
+      </div>
+
+      <div class="card span-12 quick-access no-print">
+        <h3>Entrar rápido a otra vista</h3>
+        <div class="access-grid">
+          <button class="access-tile" onclick="showView('semana')"><strong>Ver agenda semanal</strong><span>Organizar hoy, mañana y próximos días</span></button>
+          <button class="access-tile" onclick="showView('materias')"><strong>Ver materias</strong><span>Consultar avance por asignatura</span></button>
+          <button class="access-tile" onclick="showView('preparacion')"><strong>Ver exámenes</strong><span>Controlar fechas y preparación</span></button>
+          <button class="access-tile" onclick="showView('detalle')"><strong>Cargar o editar tareas</strong><span>Modificar la base del tablero</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="radar" class="view">
+    <div class="grid">
+      <div class="card span-12">
+        <div class="visual-title compact-title">
+          <div>
+            <h2>Radar de pendientes</h2>
+            <p class="muted">Vista general de tareas pendientes. Usala para revisar todo lo que sigue abierto, ordenado por vencimiento.</p>
+          </div>
+          <button class="secondary small no-print" onclick="showView('inicio')">Volver al inicio</button>
+        </div>
+
+        <div class="agenda-controls radar-controls no-print">
+          <label>Materia
+            <select id="radarMateria" onchange="renderRadar()"></select>
+          </label>
+          <label>Prioridad
+            <select id="radarPrioridad" onchange="renderRadar()">
+              <option value="">Todas</option>
+              <option value="extrema">Extrema</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </label>
+          <label>Rango
+            <select id="radarRango" onchange="renderRadar()">
+              <option value="all">Todas</option>
+              <option value="overdue">Vencidas</option>
+              <option value="today">Hoy</option>
+              <option value="7">Próximos 7 días</option>
+              <option value="15">Próximos 15 días</option>
+              <option value="30">Próximos 30 días</option>
+              <option value="no-date">Sin fecha</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="radarSummary" class="agenda-summary-grid"></div>
+
+        <div class="table-wrap">
+          <table id="radarTable">
+            <thead>
+              <tr>
+                <th>Materia</th><th>Tarea / actividad</th><th>Vencimiento</th><th>Prioridad</th><th>Estado</th><th>Días restantes</th><th>Acción</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="preparacion" class="view">
+    <div class="grid">
+      <div class="card span-12">
+        <div class="visual-title">
+          <div>
+            <h2>Exámenes y preparación</h2>
+            <p class="muted">Revisá cómo llegás a la próxima fecha importante de cada materia: parcial, recuperatorio, final o trabajo integrador.</p>
+          </div>
+          <button class="secondary no-print" onclick="renderExamPrep()">Recalcular vista</button>
+        </div>
+        <div id="examSubmenu" class="subject-submenu no-print" aria-label="Filtrar exámenes por materia"></div>
+        <p id="examFilterSummary" class="subject-filter-summary"></p>
+        <div id="examPrep" class="prep-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="materias" class="view">
+    <div class="grid">
+      <div class="card span-12">
+        <h2>Plan de estudio por materia</h2>
+        <p class="muted">Revisá el estado de cada materia: avance, pendientes, próximas tareas, fechas importantes y acceso a sus materiales.</p>
+        <div id="subjectSubmenu" class="subject-submenu no-print" aria-label="Filtrar materias"></div>
+        <p id="subjectFilterSummary" class="subject-filter-summary"></p>
+        <div id="subjectPlan" class="subject-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="semana" class="view">
+    <div class="grid">
+      <div class="card span-12">
+        <h2>Agenda semanal</h2>
+        <p class="muted">Organizá las actividades pendientes por fecha. Usá esta vista para decidir qué estudiar hoy, mañana y durante los próximos días.</p>
+        <div class="agenda-controls no-print">
+          <label>Rango
+            <select id="agendaRange" onchange="renderAgenda()">
+              <option value="today">Hoy</option>
+              <option value="tomorrow">Mañana</option>
+              <option value="7" selected>Próximos 7 días</option>
+              <option value="15">Próximos 15 días</option>
+              <option value="30">Próximos 30 días</option>
+              <option value="all">Todas con fecha</option>
+            </select>
+          </label>
+          <label>Materia
+            <select id="agendaMateria" onchange="renderAgenda()"></select>
+          </label>
+          <div class="agenda-range-buttons" aria-label="Rangos rápidos de agenda">
+            <button type="button" class="small secondary" onclick="setAgendaRange('today')">Hoy</button>
+            <button type="button" class="small secondary" onclick="setAgendaRange('tomorrow')">Mañana</button>
+            <button type="button" class="small secondary" onclick="setAgendaRange('7')">7 días</button>
+            <button type="button" class="small secondary" onclick="setAgendaRange('15')">15 días</button>
+            <button type="button" class="small secondary" onclick="setAgendaRange('30')">30 días</button>
+            <button type="button" class="small secondary" onclick="setAgendaRange('all')">Todas</button>
+          </div>
+          <div class="agenda-view-toggle" aria-label="Modo de visualización de agenda">
+            <button type="button" class="small secondary" data-agenda-view="comfortable" onclick="setAgendaView('comfortable')">Vista cómoda</button>
+            <button type="button" class="small secondary" data-agenda-view="compact" onclick="setAgendaView('compact')">Vista compacta</button>
+          </div>
+        </div>
+        <div id="agendaContent" class="agenda-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="detalle" class="view">
+    <div class="grid">
+      <div class="card span-12 quick-card">
+        <div class="visual-title">
+          <div>
+            <h3>Carga rápida</h3>
+            <p class="muted">Para anotar una tarea en pocos segundos. Después podés completarla desde el detalle editable.</p>
+          </div>
+          <button class="secondary small no-print" onclick="showView('inicio')">Volver al inicio</button>
+        </div>
+        <div class="quick-grid">
+          <label>Materia<select id="quickMateria"></select></label>
+          <label>Actividad<input id="quickActividad" placeholder="Ej.: Penal 1 - Leer clase 14" onkeydown="if(event.key==='Enter') addQuickTask()" /></label>
+          <label>Vencimiento<input id="quickVencimiento" type="date" /></label>
+          <label>Prioridad<select id="quickPrioridad"></select></label>
+          <label>Duración estimada<input id="quickDuracion" type="number" min="0" step="5" placeholder="min" /></label>
+          <label class="full">Material específico de la actividad (opcional)
+            <div class="link-picker">
+              <input id="quickLinkActividad" placeholder="URL, ruta relativa o archivo elegido" />
+              <button type="button" class="secondary small" onclick="pickFileForInput('quickLinkActividad')">Buscar archivo</button>
+              <button type="button" class="secondary small" onclick="pickFolderForInput('quickLinkActividad')">Buscar carpeta</button>
+            </div>
+            <span class="field-help">Usalo solo si esta tarea tiene un archivo, carpeta o enlace propio. Si lo dejás vacío, se usará el material general de la materia cuando esté configurado.</span>
+          </label>
+          <button onclick="addQuickTask()">Agregar rápido</button>
+        </div>
+      </div>
+
+      <details class="card span-12 advanced-panel">
+        <summary><strong>Cargar nueva actividad completa</strong> <span class="summary-closed">Mostrar carga completa</span><span class="summary-open">Ocultar carga completa</span></summary>
+        <div class="form-grid">
+          <label>Materia<select id="newMateria"></select></label>
+          <label>Clase<input id="newClase" placeholder="C1, C2..." /></label>
+          <label>Actividad / tarea<input id="newActividad" placeholder="Descripción breve" /></label>
+          <label>Tipo<select id="newTipo"></select></label>
+          <label>Estado<select id="newEstado"></select></label>
+          <label>Vencimiento<input id="newVencimiento" type="date" /></label>
+          <label>Prioridad<select id="newPrioridad"></select></label>
+          <label>Duración estimada<input id="newDuracion" type="number" min="0" step="5" placeholder="min" /></label>
+          <label>Notas<input id="newNotas" placeholder="PDF, audio, observación..." /></label>
+          <label class="full">Material específico de la actividad (opcional)
+            <div class="link-picker">
+              <input id="newLinkActividad" placeholder="URL, ruta relativa o archivo elegido" />
+              <button type="button" class="secondary small" onclick="pickFileForInput('newLinkActividad')">Buscar archivo</button>
+              <button type="button" class="secondary small" onclick="pickFolderForInput('newLinkActividad')">Buscar carpeta</button>
+            </div>
+            <span class="field-help">Usalo solo si esta tarea tiene un archivo, carpeta o enlace propio. Si lo dejás vacío, se usará el material general de la materia cuando esté configurado. En navegadores sin permisos locales, también podés pegar una ruta relativa válida.</span>
+          </label>
+        </div>
+        <button onclick="addTask()">Agregar actividad</button>
+      </details>
+
+      <div class="card span-12">
+        <h3>Detalle por materia</h3>
+        <div class="filters no-print">
+          <label>Buscar<input id="q" placeholder="Materia, clase, tarea, notas..." oninput="renderDetail()" /></label>
+          <label>Materia<select id="fMateria" onchange="renderDetail()"></select></label>
+          <label>Tipo<select id="fTipo" onchange="renderDetail()"></select></label>
+          <label>Estado<select id="fEstado" onchange="renderDetail()"></select></label>
+          <label>Prioridad<select id="fPrioridad" onchange="renderDetail()"></select></label>
+          <button class="secondary" onclick="clearFilters()">Limpiar</button>
+        </div>
+        <div class="table-wrap">
+          <table id="detailTable">
+            <thead>
+              <tr>
+                <th>Materia</th><th>Clase</th><th>Actividad / Tarea</th><th>Tipo</th><th>Estado</th><th>Notas</th><th>Vencimiento</th><th>Prioridad</th><th>Días restantes</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="configuracion" class="view">
+    <div class="grid">
+      <div class="card span-12 setup-card">
+        <h2>Configuración</h2>
+        <p class="muted">Usá esta pantalla para preparar, mantener y proteger el tablero. Las tareas del día se gestionan desde Inicio, Agenda o Detalle.</p>
+        <div id="dashboardStatus" class="dashboard-status-grid"></div>
+      </div>
+
+      <div class="card span-12">
+        <div class="settings-grid">
+          <details class="settings-card" open>
+            <summary>Primer uso</summary>
+            <div class="settings-card-body">
+              <p class="muted">Para empezar desde cero, seguí este orden. No hace falta completar todo el mismo día.</p>
+              <ol class="setup-steps">
+                <li><strong>Cargá tus materias activas</strong> en la sección Materias y nuevo cuatrimestre.</li>
+                <li><strong>Vinculá materiales</strong> si querés abrir carpetas, PDF o enlaces desde el tablero.</li>
+                <li><strong>Cargá fechas importantes</strong> de parciales, recuperatorios, finales o integradores.</li>
+                <li><strong>Agregá actividades</strong> desde Detalle o Carga rápida.</li>
+                <li><strong>Exportá un JSON</strong> cuando tengas todo cargado, para conservar un respaldo.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="settings-card" open>
+            <summary>Respaldo de datos</summary>
+            <div class="settings-card-body">
+              <p class="muted">El tablero guarda los cambios automáticamente de forma local en este navegador. Eso permite cerrar y volver a abrir el archivo sin perder cambios en esta misma PC y navegador. El JSON es la copia externa para recuperar o trasladar tus datos.</p>
+              <div class="settings-actions no-print">
+                <button class="secondary" onclick="exportJSON()">Exportar JSON</button>
+                <label class="btn secondary" for="importFile">Importar JSON</label>
+                <input id="importFile" type="file" accept="application/json" class="hide" onchange="importJSON(event)" />
+                <button class="secondary" onclick="window.print()">Imprimir / guardar PDF</button>
+              </div>
+              <p class="config-note"><strong>Importante:</strong> importar un JSON reemplaza la información actual por la del archivo seleccionado. Exportá primero si querés conservar una copia de lo que tenés ahora.</p>
+            </div>
+          </details>
+
+          <details class="settings-card danger-zone">
+            <summary>Zona de cuidado</summary>
+            <div class="settings-card-body">
+              <p class="muted">Estas acciones pueden reemplazar o borrar datos guardados en este navegador. Usalas solo después de exportar un JSON si querés conservar una copia.</p>
+              <div class="danger-actions-box">
+                <h4>Restaurar plantilla inicial</h4>
+                <p class="muted">Vuelve al estado inicial incluido en este archivo y reemplaza los datos guardados en este navegador.</p>
+                <button class="danger" onclick="resetData()">Restaurar plantilla inicial</button>
+              </div>
+              <div class="danger-actions-box">
+                <h4>Vaciar tablero</h4>
+                <p class="muted">Borra materias, tareas y fechas para dejar una plantilla limpia. Requiere escribir VACIAR para confirmar.</p>
+                <button class="danger" onclick="clearToBlankTemplate()">Vaciar tablero para empezar de cero</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="settings-card" open>
+            <summary>Tareas antiguas, materias y nuevo cuatrimestre</summary>
+            <div class="settings-card-body">
+              <div id="settingsContent"></div>
+              <div class="settings-actions no-print">
+                <button class="secondary" onclick="archiveOldOverdue()">Archivar vencidas antiguas</button>
+                <button class="secondary" onclick="unarchiveAll()">Mostrar todo lo archivado</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="settings-card">
+            <summary>Materiales y carpetas</summary>
+            <div class="settings-card-body">
+              <p class="config-note">Podés vincular una carpeta o archivo por materia para abrir clases, PDF, resúmenes, trabajos o libros desde el tablero. Si cambiás de navegador, computadora o importás un JSON, puede ser necesario volver a elegirlos para renovar el permiso.</p>
+              <div id="materialStatus" class="material-status-grid"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="card span-12">
+        <h3>Materiales y carpetas por materia</h3>
+        <p class="muted">Vinculá una carpeta, archivo o URL para cada materia. Es útil para abrir rápido el lugar donde guardás clases, PDF, resúmenes y trabajos.</p>
+        <div class="table-wrap">
+          <table id="booksTable">
+            <thead><tr><th>Materia</th><th>Acceso</th><th>Carpeta, archivo o URL</th><th>Buscar</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card span-12">
+        <h3>Exámenes y fechas de control</h3>
+        <p class="muted">Podés cargar todos los parciales o instancias que tenga cada materia. La preparación toma como referencia la próxima fecha futura marcada como activa.</p>
+        <div class="table-wrap">
+          <table id="examsTable">
+            <thead><tr><th>Materia</th><th>1er parcial</th><th>2do parcial</th><th>Recuperatorio</th><th>Final</th><th>Más fechas</th><th>Próxima fecha</th><th>Incluir en planificación</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="config-note">Si una materia no debe generar alertas de examen, desactivá “Incluir en planificación”. Las fechas adicionales sirven para 3er parcial, integrador, recuperatorio especial u otra instancia.</p>
+      </div>
+
+      <div class="card guide span-12">
+        <h3>Ayuda de uso</h3>
+        <div id="guideContent"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="undoBar" class="snackbar no-print"><span id="undoText">Cambio realizado.</span><button type="button" onclick="undoLastChange()">Deshacer</button></div>
+<button type="button" class="float-top-btn no-print" onclick="scrollToTop()">↑ Subir</button>
+
+<script>
+
+
+const originalData = {"subjects":[],"exams":[],"tasks":[],"guide":["GUÍA RÁPIDA DEL TABLERO HTML","Inicio: pantalla de orientación diaria. Muestra el estado general y una tarea sugerida cuando ya cargaste actividades.","Agenda: organiza vencidas, tareas de hoy y próximos vencimientos. Sirve para planificar el día o la semana.","Materias: muestra el avance por asignatura cuando cargues tus materias y tareas.","Exámenes: permite controlar parciales, recuperatorios, finales y fechas importantes.","Detalle: es la base editable. Desde allí podés cargar, corregir, archivar, duplicar o eliminar actividades.","Configuración: contiene respaldo JSON, materias activas, materiales, fechas de exámenes y opciones para empezar un nuevo ciclo.","Materiales locales: podés vincular carpetas, archivos o URL por materia, pero los permisos dependen del navegador.","Primer uso: entrá a Configuración, agregá tus materias, cargá fechas importantes y luego sumá tareas desde Detalle."],"settings":{"hideOldOverdue":true,"oldOverdueDays":30,"currentCycle":"Nuevo ciclo","lastSaved":"","agendaView":"comfortable","theme":"light"}};
+// Clave exclusiva de la descarga pública vacía. Evita mezclar datos guardados
+// por versiones anteriores del tablero local en este mismo navegador.
+const STORAGE_KEY = "tablero_academico_descarga_publica_vacia_v2";
+const estados = ["Pendiente", "En Curso", "Completado", "Por ver", "No iniciado"];
+const prioridades = ["Extrema", "Alta", "Media", "Baja"];
+const tipos = ["Foro", "Lectura", "Evaluativo", "Trabajo Práctico", "Cuestionario", "Actividad"];
+let data = loadData();
+let focusIndex = 0;
+let selectedSubjectPlan = "Todas";
+let selectedExamPrep = "Todas";
+
+function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+function canonicalSubject(materia) {
+  const value = String(materia || "").trim();
+  return normalize(value) === "penal" ? "Penal 1" : value;
+}
+function normalizeClassLabel(clase) {
+  const value = String(clase || "").trim();
+  const match = value.match(/^c\s*(\d+)$/i);
+  return match ? "C" + Number(match[1]) : value;
+}
+function normalizeDuration(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : "";
+}
+function formatDuration(value) {
+  const mins = normalizeDuration(value);
+  if (!mins) return "Sin duración";
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  if (!h) return `${m} min`;
+  if (!m) return `${h} h`;
+  return `${h} h ${m} min`;
+}
+function sumDuration(rows) {
+  return rows.reduce((total, t) => total + (normalizeDuration(t.duracion) || 0), 0);
+}
+function defaultSettings() {
+  return { hideOldOverdue: true, oldOverdueDays: 30, currentCycle: "Nuevo ciclo", lastSaved: "", agendaView: "comfortable", theme: "light" };
+}
+function migrateData(obj) {
+  const migrated = clone(obj || originalData);
+  migrated.settings = { ...defaultSettings(), ...(migrated.settings || {}) };
+  migrated.subjects = migrated.subjects || [];
+  migrated.tasks = migrated.tasks || [];
+  migrated.exams = migrated.exams || [];
+
+  const subjectMap = new Map();
+  migrated.subjects.forEach(s => {
+    s.materia = canonicalSubject(s.materia);
+    if (s.materia && !subjectMap.has(s.materia)) subjectMap.set(s.materia, s);
+  });
+  migrated.subjects = [...subjectMap.values()];
+
+  migrated.tasks.forEach(t => {
+    t.materia = canonicalSubject(t.materia);
+    t.clase = normalizeClassLabel(t.clase);
+    if (!t.prioridad) t.prioridad = "Media";
+    if (typeof t.archivado !== "boolean") t.archivado = false;
+    if (typeof t.planHoy !== "boolean") t.planHoy = false;
+    t.duracion = normalizeDuration(t.duracion);
+    if (!t.ciclo) t.ciclo = migrated.settings?.currentCycle || "Nuevo ciclo";
+  });
+
+  const examMap = new Map();
+  migrated.exams.forEach(e => {
+    e.materia = canonicalSubject(e.materia);
+    e.recuperatorio ||= "";
+    e.final ||= "";
+    if (!Array.isArray(e.extraFechas)) e.extraFechas = [];
+    e.extraFechas = e.extraFechas
+      .filter(x => x && (x.label || x.date))
+      .map(x => ({ label: String(x.label || "Nueva fecha"), date: String(x.date || "") }));
+    if (typeof e.activo !== "boolean") e.activo = true;
+    if (e.materia && !examMap.has(e.materia)) examMap.set(e.materia, e);
+  });
+  migrated.exams = [...examMap.values()];
+  if (Array.isArray(migrated.guide)) {
+    migrated.guide = migrated.guide.map(line => String(line)
+      .replace(/links maestros/gi, "materiales principales")
+      .replace(/libros/gi, "materiales")
+      .replace(/libro/gi, "material")
+      .replace(/Excel viejo/gi, "datos anteriores")
+      .replace(/Restaurar datos originales/gi, "Restaurar plantilla inicial")
+    );
+  }
+  return migrated;
+}
+function loadData() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) {
+    try { return migrateData(JSON.parse(stored)); } catch(e) {}
+  }
+  return migrateData(originalData);
+}
+function saveData() {
+  data = migrateData(data);
+  data.settings = { ...defaultSettings(), ...(data.settings || {}), lastSaved: new Date().toISOString() };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  applyTheme();
+  updateSaveStatus();
+}
+function todayLocal() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+function parseLocalDate(iso) {
+  if (!iso) return null;
+  const [y,m,d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  return new Date(y, m-1, d);
+}
+function daysUntil(iso) {
+  const d = parseLocalDate(iso);
+  if (!d) return null;
+  return Math.round((d - todayLocal()) / 86400000);
+}
+function isCompleted(t) {
+  return normalize(t?.estado) === "completado";
+}
+function isOldOverdue(t) {
+  const d = daysUntil(t.vencimiento);
+  const limit = Number(data?.settings?.oldOverdueDays ?? 30);
+  return normalize(t.estado) !== "completado" && d !== null && d < -limit;
+}
+function planningTasks() {
+  const hideOld = data?.settings?.hideOldOverdue !== false;
+  return data.tasks.filter(t => !t.archivado && !(hideOld && isOldOverdue(t)));
+}
+function allPendingTasks() {
+  return planningTasks().filter(t => (t.materia || t.actividad) && normalize(t.estado) !== "completado");
+}
+function examCandidatesFor(e) {
+  if (!e || e.activo === false) return [];
+  const base = [
+    {materia:e.materia, label:"1er parcial", date:e.primerParcial},
+    {materia:e.materia, label:"2do parcial", date:e.segundoParcial},
+    {materia:e.materia, label:"Recuperatorio", date:e.recuperatorio},
+    {materia:e.materia, label:"Final", date:e.final}
+  ];
+  const extra = Array.isArray(e.extraFechas)
+    ? e.extraFechas.map(x => ({ materia:e.materia, label:x.label || "Nueva fecha", date:x.date || "" }))
+    : [];
+  return [...base, ...extra].filter(x => x.date && daysUntil(x.date) !== null);
+}
+function futureExams() {
+  return data.exams.flatMap(examCandidatesFor)
+    .filter(e => daysUntil(e.date) >= 0)
+    .sort((a,b) => daysUntil(a.date) - daysUntil(b.date));
+}
+function formatDate(iso) {
+  const d = parseLocalDate(iso);
+  if (!d) return "";
+  return d.toLocaleDateString("es-AR", { day:"2-digit", month:"2-digit", year:"numeric" });
+}
+function dueText(iso, estado) {
+  if (!iso || normalize(estado) === "completado") return "";
+  const days = daysUntil(iso);
+  if (days === null) return "";
+  if (days < 0) return `⚠️ Vencido (${Math.abs(days)} d)`;
+  if (days === 0) return "🚨 VENCE HOY";
+  return `⏳ Faltan ${days} días`;
+}
+function dueClass(iso, estado) {
+  if (!iso || normalize(estado) === "completado") return "muted";
+  const days = daysUntil(iso);
+  if (days === null) return "muted";
+  if (days < 0) return "due-overdue";
+  if (days === 0) return "due-today";
+  return "due-ok";
+}
+function normalize(s) {
+  return String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "");
+}
+function escapeHTML(s) {
+  return String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+
+function emptyStateHTML(title, text, actions=[]) {
+  const buttons = actions.map(action => `<button type="button" class="${action.className || "secondary small"}" onclick="${action.onclick}">${escapeHTML(action.label)}</button>`).join("");
+  return `<div class="empty-state">
+    <h4>${escapeHTML(title)}</h4>
+    <p>${escapeHTML(text)}</p>
+    ${buttons ? `<div class="empty-actions no-print">${buttons}</div>` : ""}
+  </div>`;
+}
+function firstUseActions(extra=[]) {
+  return [
+    { label: "Ir a Configuración", onclick: "showView('configuracion')" },
+    { label: "Cargar tarea", onclick: "showView('detalle')" },
+    ...extra
+  ];
+}
+function hasTaskRecords() {
+  return Array.isArray(data.tasks) && data.tasks.some(t => String(t.materia || t.actividad || "").trim());
+}
+function isBlankTemplate() {
+  const hasSubjects = Array.isArray(data.subjects) && data.subjects.some(s => String(s.materia || "").trim());
+  const hasTasks = hasTaskRecords();
+  const hasExams = Array.isArray(data.exams) && data.exams.some(e => String(e.materia || e.primerParcial || e.segundoParcial || e.recuperatorio || e.final || "").trim() || (Array.isArray(e.extraFechas) && e.extraFechas.some(x => x.date || x.label)));
+  return !hasSubjects && !hasTasks && !hasExams;
+}
+function badge(text, kind) {
+  const n = normalize(text);
+  let cls = "";
+  if (kind === "prio") cls = n === "extrema" ? "prio-extrema" : n === "alta" ? "prio-alta" : n === "media" ? "prio-media" : "prio-baja";
+  if (kind === "status") cls = n === "completado" ? "status-completado" : n === "pendiente" ? "status-pendiente" : n === "encurso" ? "status-encurso" : n === "porver" ? "status-porver" : "status-noiniciado";
+  return `<span class="badge ${cls}">${escapeHTML(text || "-")}</span>`;
+}
+function optionHTML(values, selected, includeAll=false) {
+  let html = includeAll ? `<option value="">Todos</option>` : "";
+  html += values.map(v => `<option value="${escapeHTML(v)}" ${String(v)===String(selected) ? "selected" : ""}>${escapeHTML(v)}</option>`).join("");
+  return html;
+}
+function subjectsList() {
+  const activeTaskSubjects = data.tasks
+    .filter(t => !t.archivado)
+    .map(t => canonicalSubject(t.materia))
+    .filter(Boolean);
+  const set = new Set([...data.subjects.map(s => canonicalSubject(s.materia)), ...activeTaskSubjects]);
+  return [...set].filter(Boolean).sort((a,b)=>a.localeCompare(b, "es"));
+}
+function setupControls() {
+  const subjects = subjectsList();
+  document.getElementById("newMateria").innerHTML = optionHTML(subjects, "");
+  document.getElementById("newTipo").innerHTML = optionHTML(tipos, "Actividad");
+  document.getElementById("newEstado").innerHTML = optionHTML(estados, "Pendiente");
+  document.getElementById("newPrioridad").innerHTML = optionHTML(prioridades, "Media");
+
+  const quickMateria = document.getElementById("quickMateria");
+  if (quickMateria) quickMateria.innerHTML = optionHTML(subjects, "");
+  const quickPrioridad = document.getElementById("quickPrioridad");
+  if (quickPrioridad) quickPrioridad.innerHTML = optionHTML(prioridades, "Alta");
+
+  document.getElementById("fMateria").innerHTML = optionHTML(subjects, "", true);
+  document.getElementById("fTipo").innerHTML = optionHTML(tipos, "", true);
+  document.getElementById("fEstado").innerHTML = optionHTML(estados, "", true);
+  document.getElementById("fPrioridad").innerHTML = optionHTML(prioridades, "", true);
+  const agendaMateria = document.getElementById("agendaMateria");
+  if (agendaMateria) agendaMateria.innerHTML = optionHTML(subjects, "", true);
+}
+function renderMetrics() {
+  const visible = planningTasks().filter(t => t.actividad || t.materia);
+  const hiddenOld = data.tasks.filter(t => !t.archivado && isOldOverdue(t)).length;
+  const archived = data.tasks.filter(t => t.archivado).length;
+  const total = visible.length;
+  const done = visible.filter(t => normalize(t.estado) === "completado").length;
+  const pending = total - done;
+  const pct = total ? Math.round(done / total * 1000) / 10 : 0;
+  document.getElementById("mTotal").textContent = total;
+  document.getElementById("mDone").textContent = done;
+  document.getElementById("mPending").textContent = pending;
+  document.getElementById("mPct").textContent = pct.toLocaleString("es-AR") + "%";
+  document.getElementById("progressBar").style.width = Math.min(100, pct) + "%";
+  const hint = document.getElementById("metricsHint");
+  if (hint) hint.textContent = `${hiddenOld} vencida(s) antigua(s) ocultas · ${archived} archivada(s)`;
+}
+function renderBooks() {
+  const tbody = document.querySelector("#booksTable tbody");
+  if (!tbody) return;
+  if (!data.subjects.length) {
+    tbody.innerHTML = `<tr><td colspan="4">${emptyStateHTML("Todavía no hay materias", "Agregá tus materias desde Configuración para poder vincular carpetas, PDF, resúmenes o enlaces principales.", [{ label: "Agregar materias", onclick: "showView('configuracion')" }])}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.subjects.map((s, i) => `
+    <tr>
+      <td><strong>${escapeHTML(s.materia)}</strong></td>
+      <td>${s.link ? `<button type="button" class="task-link-button" onclick="openSubjectMaterial(${i})">Abrir material</button>` : `<span class="muted">Sin material vinculado</span>`}</td>
+      <td><input class="books-path-input" value="${escapeHTML(s.link || "")}" onchange="updateSubjectLink(${i}, this.value)" placeholder="Carpeta, archivo o URL del material principal" /></td>
+      <td><div class="material-picker-actions no-print">
+        <button type="button" class="secondary small" onclick="pickSubjectFolder(${i})">Buscar carpeta</button>
+        <button type="button" class="secondary small" onclick="pickSubjectFile(${i})">Buscar archivo</button>
+      </div></td>
+    </tr>
+  `).join("");
+}
+function updateSubjectLink(i, value) {
+  if (!data.subjects[i]) return;
+  data.subjects[i].link = value.trim();
+  if (!data.subjects[i].texto || /libro/i.test(data.subjects[i].texto)) data.subjects[i].texto = "Abrir material";
+  saveData(); renderAll();
+}
+function renderExams() {
+  const tbody = document.querySelector("#examsTable tbody");
+  if (!tbody) return;
+  if (!data.exams.length) {
+    tbody.innerHTML = `<tr><td colspan="8">${emptyStateHTML("No hay fechas importantes cargadas", "Agregá materias desde Configuración. Después vas a poder completar parciales, recuperatorios, finales o integradores.", [{ label: "Agregar materias", onclick: "showView('configuracion')" }])}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.exams.map((e, i) => {
+    const next = nextExamForSubject(e.materia);
+    return `<tr>
+      <td><strong>${escapeHTML(e.materia)}</strong></td>
+      <td><input type="date" value="${escapeHTML(e.primerParcial || "")}" onchange="updateExam(${i}, 'primerParcial', this.value)" /></td>
+      <td><input type="date" value="${escapeHTML(e.segundoParcial || "")}" onchange="updateExam(${i}, 'segundoParcial', this.value)" /></td>
+      <td><input type="date" value="${escapeHTML(e.recuperatorio || "")}" onchange="updateExam(${i}, 'recuperatorio', this.value)" /></td>
+      <td><input type="date" value="${escapeHTML(e.final || "")}" onchange="updateExam(${i}, 'final', this.value)" /></td>
+      <td>${renderExtraExamControls(e, i)}</td>
+      <td class="${next ? dueClass(next.date) : 'muted'}">${next ? `${escapeHTML(next.label)} — ${examDaysText(next.date)}` : 'Sin próxima fecha cargada'}</td>
+      <td><input type="checkbox" title="Incluir esta materia en alertas y preparación" ${e.activo !== false ? 'checked' : ''} onchange="updateExam(${i}, 'activo', this.checked)" /></td>
+    </tr>`;
+  }).join("");
+}
+function renderExtraExamControls(e, examIndex) {
+  const extras = Array.isArray(e.extraFechas) ? e.extraFechas : [];
+  const rows = extras.map((x, j) => `
+    <div class="extra-exam-row">
+      <input type="text" value="${escapeHTML(x.label || "")}" placeholder="Ej.: 3er parcial" onchange="updateExtraExam(${examIndex}, ${j}, 'label', this.value)" />
+      <input type="date" value="${escapeHTML(x.date || "")}" onchange="updateExtraExam(${examIndex}, ${j}, 'date', this.value)" />
+      <button class="secondary small" type="button" onclick="deleteExtraExam(${examIndex}, ${j})">Quitar</button>
+    </div>
+  `).join("");
+  return `<div class="extra-exam-list">
+    ${rows || '<span class="extra-exam-empty">Sin fechas adicionales</span>'}
+    <button class="secondary small" type="button" onclick="addExtraExam(${examIndex})">+ Agregar fecha</button>
+  </div>`;
+}
+function examDaysText(iso) {
+  if (!iso) return "";
+  const days = daysUntil(iso);
+  if (days === null) return "";
+  if (days < 0) return `Pasó hace ${Math.abs(days)} d`;
+  if (days === 0) return "Hoy";
+  return `Faltan ${days} d`;
+}
+function updateExam(i, field, value) {
+  data.exams[i][field] = value;
+  saveData(); renderAll();
+}
+function addExtraExam(examIndex) {
+  if (!Array.isArray(data.exams[examIndex].extraFechas)) data.exams[examIndex].extraFechas = [];
+  data.exams[examIndex].extraFechas.push({ label: "Nueva fecha", date: "" });
+  saveData();
+  renderAll();
+}
+function updateExtraExam(examIndex, extraIndex, field, value) {
+  if (!Array.isArray(data.exams[examIndex].extraFechas)) data.exams[examIndex].extraFechas = [];
+  if (!data.exams[examIndex].extraFechas[extraIndex]) return;
+  data.exams[examIndex].extraFechas[extraIndex][field] = value;
+  saveData();
+  renderAll();
+}
+function deleteExtraExam(examIndex, extraIndex) {
+  const e = data.exams[examIndex];
+  if (!e || !Array.isArray(e.extraFechas) || !e.extraFechas[extraIndex]) return;
+  const label = e.extraFechas[extraIndex].label || "esta fecha";
+  if (!confirm(`¿Quitar ${label} de ${e.materia}?`)) return;
+  e.extraFechas.splice(extraIndex, 1);
+  saveData();
+  renderAll();
+}
+function radarRows() {
+  return allPendingTasks()
+    .sort((a,b) => {
+      const da = daysUntil(a.vencimiento);
+      const db = daysUntil(b.vencimiento);
+      const va = da === null ? 999999 : da;
+      const vb = db === null ? 999999 : db;
+      return va - vb || String(a.materia).localeCompare(String(b.materia), "es");
+    });
+}
+function smartActivity(t) {
+  const c = t.clase ? t.clase + " - " : "";
+  return c + (t.actividad || "");
+}
+function populateRadarFilters() {
+  const materiaEl = document.getElementById("radarMateria");
+  if (!materiaEl) return;
+  const current = materiaEl.value;
+  const subjects = subjectsList();
+  materiaEl.innerHTML = `<option value="">Todas</option>` + subjects.map(m => `<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`).join("");
+  if ([...materiaEl.options].some(o => o.value === current)) materiaEl.value = current;
+}
+function radarRangeIncludes(days, range, hasDate) {
+  if (range === "all") return true;
+  if (range === "no-date") return !hasDate;
+  if (!hasDate || days === null) return false;
+  if (range === "overdue") return days < 0;
+  if (range === "today") return days === 0;
+  const n = Number(range);
+  if (!Number.isNaN(n)) return days >= 0 && days <= n;
+  return true;
+}
+function renderRadar() {
+  populateRadarFilters();
+  const tbody = document.querySelector("#radarTable tbody");
+  const summary = document.getElementById("radarSummary");
+  if (!tbody) return;
+  const materia = document.getElementById("radarMateria")?.value || "";
+  const prioridad = document.getElementById("radarPrioridad")?.value || "";
+  const range = document.getElementById("radarRango")?.value || "all";
+  const allRows = radarRows();
+  const rows = allRows.filter(t => {
+    const d = daysUntil(t.vencimiento);
+    const hasDate = !!t.vencimiento;
+    const okMateria = !materia || canonicalSubject(t.materia) === canonicalSubject(materia);
+    const okPrioridad = !prioridad || normalize(t.prioridad || "Media") === prioridad;
+    const okRange = radarRangeIncludes(d, range, hasDate);
+    return okMateria && okPrioridad && okRange;
+  });
+  const overdue = rows.filter(t => daysUntil(t.vencimiento) !== null && daysUntil(t.vencimiento) < 0).length;
+  const today = rows.filter(t => daysUntil(t.vencimiento) === 0).length;
+  const high = rows.filter(t => ["alta", "extrema"].includes(normalize(t.prioridad || "Media"))).length;
+  if (summary) {
+    summary.innerHTML = `
+      <div class="agenda-summary-card"><span>Pendientes visibles</span><strong>${rows.length}</strong></div>
+      <div class="agenda-summary-card"><span>Vencidas</span><strong>${overdue}</strong></div>
+      <div class="agenda-summary-card"><span>Vencen hoy</span><strong>${today}</strong></div>
+      <div class="agenda-summary-card"><span>Alta / extrema</span><strong>${high}</strong></div>
+    `;
+  }
+  if (!rows.length) {
+    const noTasks = !hasTaskRecords();
+    const title = noTasks ? "Todavía no hay tareas cargadas" : "No hay pendientes para estos filtros";
+    const text = noTasks
+      ? "Cuando cargues actividades abiertas, el Radar las va a mostrar ordenadas por vencimiento y prioridad."
+      : "Cambiá los filtros o cargá nuevas actividades desde Detalle si necesitás agregar trabajo pendiente.";
+    tbody.innerHTML = `<tr><td colspan="7">${emptyStateHTML(title, text, firstUseActions())}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(t => `
+    <tr class="${rowUrgencyClass(t)}">
+      <td><strong>${escapeHTML(t.materia)}</strong></td>
+      <td>${taskLinkHTML(t, smartActivity(t))}</td>
+      <td>${formatDate(t.vencimiento) || '<span class="muted">Sin fecha</span>'}</td>
+      <td>${badge(t.prioridad || "Media", "prio")}</td>
+      <td>${badge(t.estado || "Pendiente", "status")}</td>
+      <td class="${dueClass(t.vencimiento, t.estado)}">${dueText(t.vencimiento, t.estado) || ""}</td>
+      <td><button class="small secondary" onclick="goDetail('${t.id}')">Ver en detalle</button></td>
+    </tr>
+  `).join("");
+}
+
+
+function rowUrgencyClass(t) {
+  const d = daysUntil(t.vencimiento);
+  if (d !== null && d < 0) return "row-overdue";
+  if (d === 0) return "row-today";
+  if (d !== null && d > 0 && d <= 3) return "row-soon";
+  return "";
+}
+function currentFocusTask() {
+  const rows = radarRows();
+  if (!rows.length) return null;
+  if (focusIndex >= rows.length) focusIndex = 0;
+  if (focusIndex < 0) focusIndex = rows.length - 1;
+  return rows[focusIndex];
+}
+function renderFocusMode() {
+  const box = document.getElementById("focusMode");
+  if (!box) return;
+  const rows = radarRows();
+  if (!rows.length) {
+    if (isBlankTemplate()) {
+      box.innerHTML = emptyStateHTML("Plantilla lista para empezar", "Todavía no hay materias ni tareas cargadas. Primero agregá tus materias en Configuración y después cargá actividades desde Detalle.", firstUseActions());
+    } else {
+      box.innerHTML = emptyStateHTML("No hay actividades pendientes", "El tablero no tiene tareas abiertas. Cuando cargues nuevas actividades, Inicio va a sugerir por dónde empezar.", [{ label: "Cargar tarea", onclick: "showView('detalle')" }]);
+    }
+    return;
+  }
+  const t = currentFocusTask();
+  const i = data.tasks.findIndex(x => x.id === t.id);
+  const d = daysUntil(t.vencimiento);
+  const bookIndex = data.subjects.findIndex(s => canonicalSubject(s.materia) === canonicalSubject(t.materia));
+  const book = bookIndex >= 0 ? data.subjects[bookIndex] : null;
+  const urgency = d === null ? "Sin fecha" : d < 0 ? "Vencida" : d === 0 ? "Vence hoy" : d <= 3 ? "Vence pronto" : "Pendiente";
+  box.innerHTML = `
+    <div class="focus-layout">
+      <div class="focus-main">
+        <h2>${taskLinkHTML(t, smartActivity(t))}</h2>
+        <div class="focus-meta">
+          ${badge(t.materia || "Sin materia", "status")}
+          ${badge(t.prioridad || "Media", "prio")}
+          ${badge(t.estado || "Pendiente", "status")}
+          <span class="badge">${escapeHTML(formatDate(t.vencimiento) || "Sin fecha")}</span>
+          <span class="badge">${escapeHTML(urgency)}</span>
+        </div>
+        <p class="muted">${escapeHTML(t.notas || "Sin notas cargadas.")}</p>
+        <div class="focus-actions no-print">
+          <button onclick="completeFocusTask()">Completar tarea</button>
+          <button class="secondary" onclick="postponeFocusTask(2)">Posponer 2 días</button>
+          <button class="secondary" onclick="postponeFocusTask(7)">Posponer 7 días</button>
+          ${(t.linkActividad || "") ? `<button class="secondary" onclick="openTaskMaterialById('${t.id}', 'linkActividad')">Abrir material</button>` : ""}
+          <button class="secondary" onclick="goDetail('${t.id}')">Editar en detalle</button>
+          ${book && book.link ? `<button type="button" class="secondary" onclick="openSubjectMaterial(${bookIndex})">Abrir material</button>` : ""}
+        </div>
+      </div>
+      <div class="focus-side">
+        <span class="big-number">${d === null ? "—" : Math.abs(d)}</span>
+        <strong>${d === null ? "sin vencimiento" : d < 0 ? "días vencida" : d === 0 ? "vence hoy" : "días restantes"}</strong>
+        <div class="soft-divider"></div>
+        <p class="muted">Tarea ${focusIndex + 1} de ${rows.length} pendientes. Esta sugerencia sirve para elegir una tarea de arranque; la agenda completa está en la solapa Agenda.</p>
+      </div>
+    </div>`;
+}
+function previousFocusTask() {
+  const rows = radarRows();
+  if (!rows.length) return;
+  focusIndex = (focusIndex - 1 + rows.length) % rows.length;
+  renderFocusMode();
+}
+function nextFocusTask() {
+  const rows = radarRows();
+  if (!rows.length) return;
+  focusIndex = (focusIndex + 1) % rows.length;
+  renderFocusMode();
+}
+function completeFocusTask() {
+  const t = currentFocusTask();
+  if (!t) return;
+  const title = smartActivity(t) || "esta tarea";
+  const ok = window.confirm(`¿Marcar como completada la tarea "${title}"?\n\nMateria: ${t.materia || "Sin materia"}\nEsta acción cambiará su estado a Completado.`);
+  if (!ok) return;
+  const i = data.tasks.findIndex(x => x.id === t.id);
+  if (i >= 0) {
+    data.tasks[i].estado = "Completado";
+    focusIndex = 0;
+    saveData(); renderAll();
+  }
+}
+function postponeFocusTask(days) {
+  const t = currentFocusTask();
+  if (!t) return;
+  const i = data.tasks.findIndex(x => x.id === t.id);
+  if (i < 0) return;
+  const base = t.vencimiento ? parseLocalDate(t.vencimiento) : todayLocal();
+  const newDate = new Date(base.getTime());
+  newDate.setDate(newDate.getDate() + days);
+  const title = smartActivity(t) || "esta tarea";
+  const currentLabel = formatDate(t.vencimiento) || "sin fecha";
+  const newLabel = formatDate(newDate.toISOString().slice(0,10));
+  const ok = window.confirm(`¿Posponer ${days} día${days === 1 ? "" : "s"} la tarea "${title}"?\n\nVencimiento actual: ${currentLabel}\nNuevo vencimiento: ${newLabel}`);
+  if (!ok) return;
+  data.tasks[i].vencimiento = newDate.toISOString().slice(0,10);
+  saveData(); renderAll();
+}
+
+function firstItemsHTML(items, emptyText, limit=5) {
+  if (!items.length) return `<p class="muted">${escapeHTML(emptyText)}</p>`;
+  return `<ol class="action-list">${items.slice(0, limit).map(t => `<li><strong>${escapeHTML(t.materia)}</strong>: ${taskLinkHTML(t, smartActivity(t))} <span class="muted">(${dueText(t.vencimiento, t.estado) || "sin fecha"})</span></li>`).join("")}</ol>`;
+}
+function nextExamForSubject(materia) {
+  const target = canonicalSubject(materia);
+  const exam = data.exams.find(e => canonicalSubject(e.materia) === target && e.activo !== false);
+  if (!exam) return null;
+  const candidates = examCandidatesFor(exam)
+   .sort((a,b) => daysUntil(a.date) - daysUntil(b.date));
+  return candidates.find(x => daysUntil(x.date) >= 0) || candidates[candidates.length - 1] || null;
+}
+function renderActionNow() {
+  const box = document.getElementById("actionNow");
+  if (!box) return;
+  if (isBlankTemplate()) {
+    box.innerHTML = emptyStateHTML("Sin datos todavía", "Esta zona va a mostrar vencidas, tareas de hoy, próximos vencimientos y lecturas antes de examen cuando empieces a cargar información.", firstUseActions());
+    return;
+  }
+  const pending = radarRows();
+  if (!pending.length && !hasTaskRecords()) {
+    box.innerHTML = emptyStateHTML("Sin tareas cargadas", "Ya podés cargar actividades desde Detalle. Cuando haya vencimientos o pendientes, esta zona va a mostrar las alertas importantes.", [{ label: "Cargar tarea", onclick: "showView('detalle')" }]);
+    return;
+  }
+  const vencidas = pending.filter(t => daysUntil(t.vencimiento) !== null && daysUntil(t.vencimiento) < 0);
+  const hoy = pending.filter(t => daysUntil(t.vencimiento) === 0);
+  const tresDias = pending.filter(t => {
+    const d = daysUntil(t.vencimiento);
+    return d !== null && d > 0 && d <= 3;
+  });
+  const prox = futureExams()[0];
+  const lecturas = prox ? pending.filter(t => canonicalSubject(t.materia) === canonicalSubject(prox.materia) && normalize(t.tipo).includes("lectura")) : [];
+  box.innerHTML = `
+    <div class="action-box"><h4>1. Vencidas</h4>${firstItemsHTML(vencidas, "No hay actividades vencidas visibles.", 6)}</div>
+    <div class="action-box"><h4>2. Vencen hoy</h4>${firstItemsHTML(hoy, "No hay vencimientos para hoy.", 6)}</div>
+    <div class="action-box"><h4>3. Próximos 3 días</h4>${firstItemsHTML(tresDias, "No hay actividades en los próximos 3 días.", 6)}</div>
+    <div class="action-box"><h4>4. Lecturas antes del examen</h4>${prox ? `<p class="muted">${escapeHTML(prox.materia)} — ${escapeHTML(prox.label)}: ${examDaysText(prox.date)}</p>` : ""}${firstItemsHTML(lecturas, prox ? "No hay lecturas pendientes cargadas para ese examen." : "No hay exámenes futuros cargados.", 6)}</div>
+  `;
+}
+function subjectStatus(tasks) {
+  const total = tasks.length;
+  const done = tasks.filter(t => normalize(t.estado) === "completado").length;
+  const pending = total - done;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  return {total, done, pending, pct};
+}
+function prioritySuggestion(tasks) {
+  const pending = tasks.filter(t => normalize(t.estado) !== "completado");
+  if (pending.some(t => daysUntil(t.vencimiento) !== null && daysUntil(t.vencimiento) < 0)) return "Atención: hay tareas vencidas";
+  if (pending.some(t => daysUntil(t.vencimiento) !== null && daysUntil(t.vencimiento) <= 3)) return "Urgente: vence pronto";
+  if (pending.length) return "Con pendientes activos";
+  return "Al día — sin urgencias";
+}
+function subjectFilterButton(label, value, active, handlerName = "setSubjectPlanFilter") {
+  return `<button type="button" class="small subject-filter-btn ${active ? "active" : ""}" onclick='${handlerName}(${JSON.stringify(value)})'>${escapeHTML(label)}</button>`;
+}
+function renderSubjectSubmenu(subjects) {
+  const menu = document.getElementById("subjectSubmenu");
+  const summary = document.getElementById("subjectFilterSummary");
+  if (!menu) return;
+  if (!subjects.length) {
+    selectedSubjectPlan = "Todas";
+    menu.innerHTML = "";
+    if (summary) summary.textContent = "Todavía no hay materias cargadas. Agregalas desde Configuración para activar esta vista.";
+    return;
+  }
+  if (selectedSubjectPlan !== "Todas" && !subjects.some(m => canonicalSubject(m) === canonicalSubject(selectedSubjectPlan))) {
+    selectedSubjectPlan = "Todas";
+  }
+  const buttons = [subjectFilterButton("Todas", "Todas", selectedSubjectPlan === "Todas")]
+    .concat(subjects.map(m => subjectFilterButton(m, m, canonicalSubject(m) === canonicalSubject(selectedSubjectPlan))));
+  menu.innerHTML = `<span class="subject-submenu-label">Ver:</span>${buttons.join("")}`;
+  if (summary) {
+    summary.textContent = selectedSubjectPlan === "Todas"
+      ? `Mostrando todas las materias (${subjects.length}).`
+      : `Mostrando solo ${selectedSubjectPlan}. Usá “Todas” para volver al resumen general.`;
+  }
+}
+function setSubjectPlanFilter(materia) {
+  selectedSubjectPlan = materia || "Todas";
+  renderSubjectPlan();
+}
+function renderSubjectPlan() {
+  const box = document.getElementById("subjectPlan");
+  if (!box) return;
+  const subjects = subjectsList();
+  renderSubjectSubmenu(subjects);
+  if (!subjects.length) {
+    box.innerHTML = emptyStateHTML("Todavía no hay materias cargadas", "Agregá tus materias desde Configuración. Después esta vista va a mostrar avance, pendientes, próximas tareas y materiales por asignatura.", [{ label: "Agregar materias", onclick: "showView('configuracion')" }]);
+    return;
+  }
+  const visibleSubjects = selectedSubjectPlan === "Todas"
+    ? subjects
+    : subjects.filter(m => canonicalSubject(m) === canonicalSubject(selectedSubjectPlan));
+  box.innerHTML = visibleSubjects.map(m => {
+    const tasks = planningTasks().filter(t => canonicalSubject(t.materia) === canonicalSubject(m));
+    const st = subjectStatus(tasks);
+    const pending = tasks.filter(t => normalize(t.estado) !== "completado")
+      .sort((a,b) => (daysUntil(a.vencimiento) ?? 999999) - (daysUntil(b.vencimiento) ?? 999999));
+    const exam = nextExamForSubject(m);
+    const bookIndex = data.subjects.findIndex(s => canonicalSubject(s.materia) === canonicalSubject(m));
+    const book = bookIndex >= 0 ? data.subjects[bookIndex] : null;
+    const rows = pending.slice(0,5).map(t => `<tr><td>${escapeHTML(t.clase || "")}</td><td>${taskLinkHTML(t, t.actividad || "")}</td><td>${badge(t.estado || "Pendiente", "status")}</td><td class="${dueClass(t.vencimiento, t.estado)}">${dueText(t.vencimiento, t.estado) || ""}</td></tr>`).join("");
+    return `<div class="subject-card ${subjectClass(m)}">
+      <div class="subject-head">
+        <div><h3>${escapeHTML(m)}</h3><p class="muted">${escapeHTML(prioritySuggestion(tasks))}</p></div>
+        ${book && book.link ? `<button type="button" class="secondary" onclick="openSubjectMaterial(${bookIndex})">Abrir material</button>` : ""}
+      </div>
+      <div class="progress"><div style="width:${st.pct}%"></div></div>
+      <div class="mini-stats">
+        <div class="mini-stat"><span>Avance</span><strong>${st.pct}%</strong></div>
+        <div class="mini-stat"><span>Total</span><strong>${st.total}</strong></div>
+        <div class="mini-stat"><span>Pendientes</span><strong>${st.pending}</strong></div>
+        <div class="mini-stat"><span>Parcial</span><strong>${exam ? examDaysText(exam.date) : "—"}</strong></div>
+      </div>
+      <div class="subject-section-title">Próximas tareas</div>
+      <div class="table-wrap">
+        <table class="compact-table"><thead><tr><th>Clase</th><th>Actividad</th><th>Estado</th><th>Días</th></tr></thead><tbody>${rows || `<tr><td colspan="4" class="muted">No hay pendientes para esta materia.</td></tr>`}</tbody></table>
+      </div>
+      <button class="small secondary" onclick="filterSubject('${escapeHTML(m)}')">Ver tareas de esta materia</button>
+    </div>`;
+  }).join("");
+}
+function filterSubject(materia) {
+  showView("detalle");
+  clearFilters(false);
+  const sel = document.getElementById("fMateria");
+  if (sel) sel.value = materia;
+  renderDetail();
+}
+function setAgendaRange(value) {
+  const el = document.getElementById("agendaRange");
+  if (el) el.value = value;
+  renderAgenda();
+}
+function setAgendaView(value) {
+  data.settings = { ...defaultSettings(), ...(data.settings || {}), agendaView: value === "compact" ? "compact" : "comfortable" };
+  saveData();
+  renderAgenda();
+}
+function togglePlanToday(taskId) {
+  const i = data.tasks.findIndex(t => t.id === taskId);
+  if (i < 0) return;
+  snapshotForUndo("Plan del día");
+  data.tasks[i].planHoy = !data.tasks[i].planHoy;
+  saveData(); renderAll();
+  showUndo(data.tasks[i].planHoy ? "Tarea agregada al plan de hoy." : "Tarea quitada del plan de hoy.");
+}
+function clearTodayPlan() {
+  const planned = data.tasks.filter(t => t.planHoy && normalize(t.estado) !== "completado");
+  if (!planned.length) return;
+  if (!confirm("¿Quitar todas las tareas del plan de hoy? No se eliminan ni se completan, solo salen del plan.")) return;
+  snapshotForUndo("Limpiar plan del día");
+  data.tasks.forEach(t => { if (t.planHoy) t.planHoy = false; });
+  saveData(); renderAll();
+  showUndo("Plan de hoy limpiado.");
+}
+function rangeLabel(value) {
+  return value === "today" ? "hoy" : value === "tomorrow" ? "mañana" : value === "all" ? "todas las fechas" : `próximos ${value} días`;
+}
+function agendaRangeIncludes(days, range) {
+  if (days === null || days < 0) return false;
+  if (range === "all") return true;
+  if (range === "today") return days === 0;
+  if (range === "tomorrow") return days === 1;
+  return days <= Number(range || 7);
+}
+function agendaTaskCard(t) {
+  const hasTaskMaterial = !!(t.linkActividad || "").trim();
+  const subjectIndex = data.subjects.findIndex(s => canonicalSubject(s.materia) === canonicalSubject(t.materia));
+  const hasSubjectMaterial = subjectIndex >= 0 && !!(data.subjects[subjectIndex].link || "").trim();
+  const cls = rowUrgencyClass(t);
+  const prioClass = `prio-${normalize(t.prioridad || "media")}-card`;
+  const planned = !!t.planHoy;
+  return `<div class="agenda-task-card ${cls} ${prioClass}" style="--subject-color:${subjectColor(t.materia)}">
+    <div class="agenda-task-main">
+      <div class="agenda-task-title">
+        <strong>${escapeHTML(t.materia || "Sin materia")}</strong>
+        ${t.clase ? `<span class="badge">${escapeHTML(t.clase)}</span>` : ""}
+        ${badge(t.prioridad || "Media", "prio")}
+        ${badge(t.estado || "Pendiente", "status")}
+        ${planned ? `<span class="badge status-encurso">Plan de hoy</span>` : ""}
+      </div>
+      <div>${taskLinkHTML(t, t.actividad || smartActivity(t) || "Actividad sin nombre")}</div>
+      <div class="agenda-task-meta muted">
+        <span>${escapeHTML(formatDate(t.vencimiento) || "Sin fecha")}</span>
+        <span>${escapeHTML(dueText(t.vencimiento, t.estado) || "")}</span>
+        <span>Duración: ${escapeHTML(formatDuration(t.duracion))}</span>
+        ${t.notas ? `<span>Notas: ${escapeHTML(t.notas)}</span>` : ""}
+      </div>
+    </div>
+    <div class="agenda-task-actions no-print">
+      <button type="button" class="small secondary" onclick="togglePlanToday('${escapeHTML(t.id)}')">${planned ? "Quitar del plan" : "Plan de hoy"}</button>
+      ${hasTaskMaterial ? `<button type="button" class="small secondary" onclick="openTaskMaterialById('${escapeHTML(t.id)}', 'linkActividad')">Abrir material</button>` : hasSubjectMaterial ? `<button type="button" class="small secondary" onclick="openSubjectMaterial(${subjectIndex})">Abrir material</button>` : ""}
+      <button type="button" class="small secondary" onclick="goDetail('${escapeHTML(t.id)}')">Ver tareas de esta materia</button>
+      <button type="button" class="small secondary" onclick="postponeTaskFromAgenda('${escapeHTML(t.id)}', 2)">+2 días</button>
+      <button type="button" class="small secondary" onclick="postponeTaskFromAgenda('${escapeHTML(t.id)}', 7)">+7 días</button>
+      <button type="button" class="small" onclick="completeTaskFromAgenda('${escapeHTML(t.id)}')">Completar</button>
+    </div>
+  </div>`;
+}
+function agendaSection(title, subtitle, rows, emptyText) {
+  return `<section class="agenda-section">
+    <div class="agenda-section-title"><h3>${escapeHTML(title)}</h3>${subtitle ? `<span class="muted">${escapeHTML(subtitle)}</span>` : ""}</div>
+    ${rows.length ? `<div class="agenda-card-list">${rows.map(agendaTaskCard).join("")}</div>` : `<p class="notice">${escapeHTML(emptyText)}</p>`}
+  </section>`;
+}
+function completeTaskFromAgenda(taskId) {
+  const i = data.tasks.findIndex(t => t.id === taskId);
+  if (i < 0) return;
+  snapshotForUndo("Completar desde agenda");
+  data.tasks[i].estado = "Completado";
+  saveData(); renderAll();
+  showUndo("Tarea marcada como completada desde Agenda.");
+}
+function postponeTaskFromAgenda(taskId, days) {
+  const i = data.tasks.findIndex(t => t.id === taskId);
+  if (i < 0) return;
+  const t = data.tasks[i];
+  const base = t.vencimiento ? parseLocalDate(t.vencimiento) : todayLocal();
+  const newDate = new Date(base.getTime());
+  newDate.setDate(newDate.getDate() + days);
+  const currentLabel = formatDate(t.vencimiento) || "sin fecha";
+  const newISO = newDate.toISOString().slice(0,10);
+  const ok = window.confirm(`¿Posponer ${days} día${days === 1 ? "" : "s"} esta actividad?\n\n${smartActivity(t) || t.actividad || "Actividad sin nombre"}\nVencimiento actual: ${currentLabel}\nNuevo vencimiento: ${formatDate(newISO)}`);
+  if (!ok) return;
+  snapshotForUndo("Posponer desde agenda");
+  data.tasks[i].vencimiento = newISO;
+  saveData(); renderAll();
+  showUndo(`Actividad pospuesta ${days} día${days === 1 ? "" : "s"}.`);
+}
+function agendaPlanBox(rows) {
+  const total = sumDuration(rows);
+  return `<section class="agenda-plan-box">
+    <div class="agenda-section-title">
+      <div>
+        <h3>Plan del día</h3>
+        <p class="muted" style="margin:4px 0 0">Marcá acá las tareas que realmente vas a resolver hoy. No cambia el vencimiento ni la prioridad.</p>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end">
+        <span class="badge status-encurso">${rows.length} tarea${rows.length === 1 ? "" : "s"}</span>
+        <span class="badge">${escapeHTML(formatDuration(total))}</span>
+        ${rows.length ? `<button type="button" class="small secondary" onclick="clearTodayPlan()">Limpiar plan</button>` : ""}
+      </div>
+    </div>
+    ${rows.length ? `<div class="agenda-card-list">${rows.map(agendaTaskCard).join("")}</div>` : `<p class="notice">Todavía no agregaste tareas al plan de hoy. Usá el botón “Plan de hoy” en cualquier tarjeta de la agenda.</p>`}
+  </section>`;
+}
+function renderAgenda() {
+  const box = document.getElementById("agendaContent");
+  if (!box) return;
+  const rangeEl = document.getElementById("agendaRange");
+  const materiaEl = document.getElementById("agendaMateria");
+  const range = rangeEl ? rangeEl.value : "7";
+  const materia = materiaEl ? materiaEl.value : "";
+  const agendaView = data.settings?.agendaView === "compact" ? "compact" : "comfortable";
+  box.className = `agenda-content ${agendaView}`;
+  if (isBlankTemplate()) {
+    box.innerHTML = `
+      <div class="agenda-summary-grid">
+        <div class="agenda-summary-card"><span>Hoy</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Plan de hoy</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Vencidas</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Tiempo estimado</span><strong>Sin duración</strong></div>
+      </div>
+      ${emptyStateHTML("Agenda vacía", "Cuando cargues tareas con fecha de vencimiento, esta vista las va a ordenar por vencidas, hoy, mañana y próximos días.", firstUseActions())}
+    `;
+    document.querySelectorAll(".agenda-range-buttons button").forEach(btn => btn.classList.remove("active"));
+    document.querySelectorAll(".agenda-view-toggle button").forEach(btn => btn.classList.toggle("active", btn.dataset.agendaView === agendaView));
+    return;
+  }
+
+  document.querySelectorAll(".agenda-range-buttons button").forEach(btn => {
+    const label = btn.textContent.trim().toLowerCase();
+    const active = (range === "today" && label === "hoy") ||
+      (range === "tomorrow" && label === "mañana") ||
+      (range !== "today" && range !== "tomorrow" && range !== "all" && label === `${range} días`) ||
+      (range === "all" && label === "todas");
+    btn.classList.toggle("active", active);
+  });
+  document.querySelectorAll(".agenda-view-toggle button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.agendaView === agendaView);
+  });
+
+  const pending = allPendingTasks().filter(t => t.vencimiento && (!materia || canonicalSubject(t.materia) === canonicalSubject(materia)));
+  if (!pending.length && !allPendingTasks().length && hasTaskRecords()) {
+    box.innerHTML = `
+      <div class="agenda-summary-grid">
+        <div class="agenda-summary-card"><span>Hoy</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Plan de hoy</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Vencidas</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Tiempo estimado</span><strong>Sin duración</strong></div>
+      </div>
+      ${emptyStateHTML("Sin pendientes abiertos", "No hay tareas abiertas para planificar. Las actividades completadas no aparecen en Agenda.", [{ label: "Ver Detalle", onclick: "showView('detalle')" }])}
+    `;
+    return;
+  }
+  if (!pending.length && allPendingTasks().length) {
+    box.innerHTML = `
+      <div class="agenda-summary-grid">
+        <div class="agenda-summary-card"><span>Hoy</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Plan de hoy</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Vencidas</span><strong>0</strong></div>
+        <div class="agenda-summary-card"><span>Tiempo estimado</span><strong>Sin duración</strong></div>
+      </div>
+      ${emptyStateHTML("No hay tareas con fecha en este filtro", "Cargá vencimientos en Detalle o cambiá el filtro de materia/rango para ver otras actividades.", [{ label: "Ver Detalle", onclick: "showView('detalle')" }])}
+    `;
+    return;
+  }
+  const overdue = pending.filter(t => daysUntil(t.vencimiento) !== null && daysUntil(t.vencimiento) < 0)
+    .sort((a,b) => a.vencimiento.localeCompare(b.vencimiento));
+  const todayRows = pending.filter(t => daysUntil(t.vencimiento) === 0)
+    .sort((a,b) => String(a.materia).localeCompare(String(b.materia), "es"));
+  const tomorrowRows = pending.filter(t => daysUntil(t.vencimiento) === 1)
+    .sort((a,b) => String(a.materia).localeCompare(String(b.materia), "es"));
+  const selectedUpcoming = pending.filter(t => agendaRangeIncludes(daysUntil(t.vencimiento), range))
+    .sort((a,b) => a.vencimiento.localeCompare(b.vencimiento) || String(a.materia).localeCompare(String(b.materia), "es"));
+  const highPriority = selectedUpcoming.filter(t => ["alta", "extrema"].includes(normalize(t.prioridad))).length + overdue.filter(t => ["alta", "extrema"].includes(normalize(t.prioridad))).length;
+  const weekCount = pending.filter(t => {
+    const d = daysUntil(t.vencimiento);
+    return d !== null && d >= 0 && d <= 7;
+  }).length;
+  const materiaText = materia ? `Materia: ${materia}` : "Todas las materias";
+  const upcomingForSections = range === "today" ? todayRows : range === "tomorrow" ? tomorrowRows : selectedUpcoming;
+  const laterRows = upcomingForSections.filter(t => {
+    const d = daysUntil(t.vencimiento);
+    if (range === "today") return d === 0;
+    if (range === "tomorrow") return d === 1;
+    return d !== null && d >= 2;
+  });
+  const plannedRows = allPendingTasks()
+    .filter(t => t.planHoy && (!materia || canonicalSubject(t.materia) === canonicalSubject(materia)))
+    .sort((a,b) => (daysUntil(a.vencimiento) ?? 9999) - (daysUntil(b.vencimiento) ?? 9999));
+  const todayWorkload = sumDuration([...plannedRows, ...todayRows.filter(t => !t.planHoy)]);
+
+  box.innerHTML = `
+    <div class="agenda-summary-grid">
+      <div class="agenda-summary-card"><span>Hoy</span><strong>${todayRows.length}</strong></div>
+      <div class="agenda-summary-card"><span>Plan de hoy</span><strong>${plannedRows.length}</strong></div>
+      <div class="agenda-summary-card"><span>Vencidas</span><strong>${overdue.length}</strong></div>
+      <div class="agenda-summary-card"><span>Tiempo estimado</span><strong>${escapeHTML(formatDuration(todayWorkload))}</strong></div>
+    </div>
+    <p class="muted">Mostrando ${rangeLabel(range)}. ${escapeHTML(materiaText)}. La duración es opcional: si una tarea no tiene minutos cargados, no suma al tiempo estimado.</p>
+    ${agendaPlanBox(plannedRows)}
+    ${agendaSection("Vencidas sin resolver", "Resolver o reprogramar", overdue, "No hay vencidas visibles. Las vencidas antiguas pueden estar ocultas desde Configuración.")}
+    ${range !== "tomorrow" ? agendaSection("Para hoy", "Vencen hoy o requieren atención inmediata", todayRows, "No hay actividades para hoy.") : ""}
+    ${range !== "today" ? agendaSection("Mañana", "Preparación inmediata", tomorrowRows, "No hay actividades para mañana.") : ""}
+    ${(range === "today" || range === "tomorrow") ? "" : agendaSection(range === "all" ? "Más adelante" : "Resto del rango", `${rangeLabel(range)} · ${weekCount} en próximos 7 días · ${highPriority} de alta prioridad`, laterRows, "No hay más actividades próximas para el rango seleccionado.")}
+  `;
+}
+
+
+function examPrepCardClass(days, pendingReadings, pendingTotal) {
+  if (days !== null && days >= 0 && days <= 7 && (pendingReadings > 0 || pendingTotal > 0)) return "urgent";
+  if (days !== null && days >= 0 && days <= 14 && (pendingReadings > 0 || pendingTotal > 0)) return "attention";
+  if (pendingReadings === 0 && pendingTotal === 0) return "ready";
+  return "";
+}
+function renderExamSubmenu(subjects) {
+  const menu = document.getElementById("examSubmenu");
+  const summary = document.getElementById("examFilterSummary");
+  if (!menu) return;
+  if (!subjects.length) {
+    selectedExamPrep = "Todas";
+    menu.innerHTML = "";
+    if (summary) summary.textContent = "Todavía no hay materias ni fechas cargadas. Agregalas desde Configuración para activar esta vista.";
+    return;
+  }
+  if (selectedExamPrep !== "Todas" && !subjects.some(m => canonicalSubject(m) === canonicalSubject(selectedExamPrep))) {
+    selectedExamPrep = "Todas";
+  }
+  const buttons = [subjectFilterButton("Todas", "Todas", selectedExamPrep === "Todas", "setExamPrepFilter")]
+    .concat(subjects.map(m => subjectFilterButton(m, m, canonicalSubject(m) === canonicalSubject(selectedExamPrep), "setExamPrepFilter")));
+  menu.innerHTML = `<span class="subject-submenu-label">Ver:</span>${buttons.join("")}`;
+  if (summary) {
+    summary.textContent = selectedExamPrep === "Todas"
+      ? `Mostrando exámenes y preparación de todas las materias (${subjects.length}).`
+      : `Mostrando solo ${selectedExamPrep}. Usá “Todas” para volver al resumen general.`;
+  }
+}
+function setExamPrepFilter(materia) {
+  selectedExamPrep = materia || "Todas";
+  renderExamPrep();
+}
+function renderExamPrep() {
+  const box = document.getElementById("examPrep");
+  if (!box) return;
+  const subjects = subjectsList();
+  renderExamSubmenu(subjects);
+  if (!subjects.length) {
+    box.innerHTML = emptyStateHTML("No hay materias ni fechas de examen", "Agregá materias desde Configuración. Después vas a poder cargar parciales, recuperatorios, finales o integradores para calcular la preparación.", [{ label: "Agregar materias", onclick: "showView('configuracion')" }]);
+    return;
+  }
+  const visibleSubjects = selectedExamPrep === "Todas"
+    ? subjects
+    : subjects.filter(m => canonicalSubject(m) === canonicalSubject(selectedExamPrep));
+  box.innerHTML = visibleSubjects.map(m => {
+    const tasks = planningTasks().filter(t => canonicalSubject(t.materia) === canonicalSubject(m));
+    const st = subjectStatus(tasks);
+    const pending = tasks.filter(t => normalize(t.estado) !== "completado");
+    const readings = pending.filter(t => normalize(t.tipo).includes("lectura"));
+    const exam = nextExamForSubject(m);
+    const d = exam ? daysUntil(exam.date) : null;
+    const cls = examPrepCardClass(d, readings.length, pending.length);
+    const bookIndex = data.subjects.findIndex(s => canonicalSubject(s.materia) === canonicalSubject(m));
+    const book = bookIndex >= 0 ? data.subjects[bookIndex] : null;
+    const upcoming = pending.slice().sort((a,b) => (daysUntil(a.vencimiento) ?? 999999) - (daysUntil(b.vencimiento) ?? 999999)).slice(0,4);
+    const rows = upcoming.map(t => `<tr class="${rowUrgencyClass(t)}"><td>${escapeHTML(t.clase || "")}</td><td>${taskLinkHTML(t, t.actividad || "")}</td><td>${badge(t.tipo || "Actividad", "status")}</td><td class="${dueClass(t.vencimiento, t.estado)}">${dueText(t.vencimiento, t.estado) || ""}</td></tr>`).join("");
+    let warning = "";
+    if (!exam) warning = "Sin próxima fecha cargada. Cargá un parcial, recuperatorio, final u otra fecha desde Configuración.";
+    else if (d < 0) warning = `El ${escapeHTML(exam.label)} ya pasó. Podés actualizar la fecha si hay recuperatorio o final.`;
+    else if (d <= 7 && pending.length) warning = `Faltan ${d} día(s) y todavía hay ${pending.length} pendiente(s), incluyendo ${readings.length} lectura(s).`;
+    else if (!pending.length) warning = "Sin pendientes cargados: materia al día para el próximo control.";
+    else warning = `Hay ${pending.length} pendiente(s) antes de llegar cómodo al parcial.`;
+    return `<div class="prep-card ${cls} ${subjectClass(m)}">
+      <div class="prep-head">
+        <div>
+          <h3>${escapeHTML(m)}</h3>
+          <p class="muted">${exam ? `${escapeHTML(exam.label)} — ${formatDate(exam.date)} — ${examDaysText(exam.date)}` : "Sin próxima fecha importante cargada"}</p>
+        </div>
+        ${book && book.link ? `<button type="button" class="secondary" onclick="openSubjectMaterial(${bookIndex})">Abrir material</button>` : ""}
+      </div>
+      <div class="progress"><div style="width:${st.pct}%"></div></div>
+      <div class="stat-strip">
+        <div class="stat-pill"><span>Avance</span><strong>${st.pct}%</strong></div>
+        <div class="stat-pill"><span>Pendientes</span><strong>${pending.length}</strong></div>
+        <div class="stat-pill"><span>Lecturas</span><strong>${readings.length}</strong></div>
+        <div class="stat-pill"><span>Días</span><strong>${d === null ? "—" : d}</strong></div>
+      </div>
+      <div class="prep-warning">${warning}</div>
+      <div class="table-wrap">
+        <table class="compact-table"><thead><tr><th>Clase</th><th>Próximo pendiente</th><th>Tipo</th><th>Días</th></tr></thead><tbody>${rows || `<tr><td colspan="4" class="muted">No hay pendientes para mostrar.</td></tr>`}</tbody></table>
+      </div>
+      <div class="focus-actions no-print">
+        <button class="secondary small" onclick="setExamPrepFilter('${escapeHTML(m)}')">Filtrar esta materia</button>
+        <button class="secondary small" onclick="filterSubject('${escapeHTML(m)}')">Ver tareas de esta materia</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+
+function materialLabelForTask(t) {
+  return (t.linkActividad || "").replace(/^archivo local:\s*/i, "").replace(/^carpeta local:\s*/i, "").trim();
+}
+function taskLinkHTML(t, label) {
+  const hasLink = !!(t.linkActividad && String(t.linkActividad).trim());
+  if (hasLink) {
+    return `<button type="button" class="task-link-button" onclick="openTaskMaterialById('${escapeHTML(t.id)}', 'linkActividad')">${escapeHTML(label)}</button>`;
+  }
+  return escapeHTML(label);
+}
+function handleKey(taskId, fieldName) {
+  return `task:${taskId}:${fieldName || "linkActividad"}`;
+}
+function subjectHandleKey(materia) {
+  return `subject:${canonicalSubject(materia || "")}:material`;
+}
+async function openSubjectMaterialByName(materia) {
+  const i = data.subjects.findIndex(s => canonicalSubject(s.materia) === canonicalSubject(materia));
+  if (i >= 0) return openSubjectMaterial(i);
+}
+async function openSubjectMaterial(i) {
+  const subject = data.subjects[i];
+  if (!subject) return;
+  try {
+    const record = await getHandleRecord(subjectHandleKey(subject.materia));
+    if (record && record.handle) {
+      if (record.kind === "directory" || record.handle.kind === "directory") await showDirectoryHandle(record.handle);
+      else await openFileHandle(record.handle);
+      return;
+    }
+  } catch (err) {
+    console.warn("No se pudo leer el material principal guardado", err);
+  }
+  if (openRawLink(subject.link || "")) return;
+  alert("Esta materia tiene una ruta escrita, pero el navegador no tiene permiso guardado para abrirla. Volvé a Configuración y usá Buscar carpeta o Buscar archivo.");
+}
+const pendingPickedHandles = {};
+const HANDLE_DB_NAME = "tablero_academico_descarga_publica_handles_v2";
+const HANDLE_STORE_NAME = "handles";
+function openHandleDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(HANDLE_DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(HANDLE_STORE_NAME, { keyPath: "key" });
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function saveHandleRecord(key, kind, handle) {
+  const db = await openHandleDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(HANDLE_STORE_NAME, "readwrite");
+    tx.objectStore(HANDLE_STORE_NAME).put({ key, kind, handle, name: handle.name, updatedAt: new Date().toISOString() });
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function getHandleRecord(key) {
+  const db = await openHandleDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(HANDLE_STORE_NAME, "readonly");
+    const req = tx.objectStore(HANDLE_STORE_NAME).get(key);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function assignPendingHandle(inputId, taskId, fieldName="linkActividad") {
+  const pending = pendingPickedHandles[inputId];
+  if (!pending || !taskId) return;
+  await saveHandleRecord(handleKey(taskId, fieldName), pending.kind, pending.handle);
+  delete pendingPickedHandles[inputId];
+}
+async function verifyHandlePermission(handle, mode="read") {
+  if (!handle || !handle.queryPermission) return true;
+  const opts = { mode };
+  if ((await handle.queryPermission(opts)) === "granted") return true;
+  if ((await handle.requestPermission(opts)) === "granted") return true;
+  return false;
+}
+async function openFileHandle(handle) {
+  const ok = await verifyHandlePermission(handle, "read");
+  if (!ok) {
+    alert("No se otorgó permiso para abrir el archivo.");
+    return;
+  }
+  const file = await handle.getFile();
+  const url = URL.createObjectURL(file);
+  window.open(url, "_blank");
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+async function showDirectoryHandle(handle) {
+  const ok = await verifyHandlePermission(handle, "read");
+  if (!ok) {
+    alert("No se otorgó permiso para abrir la carpeta.");
+    return;
+  }
+  const items = [];
+  for await (const [name, child] of handle.entries()) items.push({ name, child, kind: child.kind });
+  items.sort((a,b) => (a.kind === b.kind ? a.name.localeCompare(b.name, "es") : a.kind === "directory" ? -1 : 1));
+  const modal = document.createElement("div");
+  modal.className = "folder-modal-backdrop";
+  const list = items.length ? items.map((item, idx) => `
+    <div class="folder-item">
+      <span>${item.kind === "directory" ? "📁" : "📄"} ${escapeHTML(item.name)}</span>
+      <button class="small secondary" onclick="openFolderModalItem(${idx})">${item.kind === "directory" ? "Entrar" : "Abrir"}</button>
+    </div>`).join("") : `<p class="notice">La carpeta está vacía.</p>`;
+  window.__folderModalItems = items;
+  window.openFolderModalItem = async function(idx) {
+    const item = window.__folderModalItems[idx];
+    if (!item) return;
+    if (item.kind === "file") await openFileHandle(item.child);
+    else {
+      modal.remove();
+      await showDirectoryHandle(item.child);
+    }
+  };
+  modal.innerHTML = `<div class="folder-modal">
+    <div class="visual-title">
+      <div><h3>Carpeta: ${escapeHTML(handle.name)}</h3><p class="muted">El navegador no puede abrir el Explorador de Windows directamente, pero sí permite abrir archivos desde esta vista.</p></div>
+      <button class="secondary small" onclick="this.closest('.folder-modal-backdrop').remove()">Cerrar</button>
+    </div>
+    <div class="folder-modal-list">${list}</div>
+  </div>`;
+  document.body.appendChild(modal);
+}
+function openRawLink(link) {
+  const clean = String(link || "").trim();
+  if (!clean) return false;
+  if (/^(archivo local|carpeta local):/i.test(clean)) return false;
+  if (/^[a-z]+:\/\//i.test(clean) || clean.startsWith("file://")) {
+    window.open(clean, "_blank", "noopener");
+    return true;
+  }
+  window.open(encodeURI(clean), "_blank", "noopener");
+  return true;
+}
+async function openTaskMaterialById(taskId, fieldName="linkActividad") {
+  const task = data.tasks.find(t => t.id === taskId);
+  if (!task) return;
+  try {
+    const record = await getHandleRecord(handleKey(task.id, fieldName));
+    if (record && record.handle) {
+      if (record.kind === "directory" || record.handle.kind === "directory") await showDirectoryHandle(record.handle);
+      else await openFileHandle(record.handle);
+      return;
+    }
+  } catch (err) {
+    console.warn("No se pudo leer el archivo/carpeta guardado", err);
+  }
+  const link = task[fieldName] || "";
+  if (openRawLink(link)) return;
+  alert("Esta tarea tiene un nombre de archivo, pero no tiene permiso/ruta guardada para abrirlo. Volvé a Detalle, tocá Buscar archivo o Buscar carpeta y seleccioná el material otra vez.");
+}
+function cleanPickedPath(path) {
+  if (!path) return "";
+  let clean = String(path).replaceAll("\\", "/").trim();
+  clean = clean.replace(/^\/+/, "");
+  return clean;
+}
+async function pickWithFileSystemAPI(kind="file") {
+  if (kind === "directory" && window.showDirectoryPicker) {
+    return { kind: "directory", handle: await window.showDirectoryPicker({ mode: "read" }) };
+  }
+  if (kind === "file" && window.showOpenFilePicker) {
+    const [handle] = await window.showOpenFilePicker({
+      multiple: false,
+      types: [{ description: "Materiales", accept: { "application/pdf": [".pdf"], "text/html": [".html", ".htm"], "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"], "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"], "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"], "text/plain": [".txt"], "image/*": [".png", ".jpg", ".jpeg", ".webp"] } }]
+    });
+    return { kind: "file", handle };
+  }
+  return null;
+}
+async function pickFileForInput(inputId, taskIndex = null, fieldName = null) {
+  const target = document.getElementById(inputId);
+  if (!target) return;
+  try {
+    const picked = await pickWithFileSystemAPI("file");
+    if (picked && picked.handle) {
+      const shown = `archivo local: ${picked.handle.name}`;
+      target.value = shown;
+      target.dispatchEvent(new Event("change", { bubbles: true }));
+      if (taskIndex !== null && fieldName) {
+        const task = data.tasks[taskIndex];
+        if (task) {
+          updateTask(taskIndex, fieldName, shown);
+          await saveHandleRecord(handleKey(task.id, fieldName), "file", picked.handle);
+          renderAll();
+        }
+      } else {
+        pendingPickedHandles[inputId] = picked;
+      }
+      alert("Archivo vinculado correctamente. Ahora la tarea puede abrir ese material desde Inicio, Agenda, Materias, Radar o Detalle.");
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    console.warn("Selector moderno no disponible", err);
+  }
+  const picker = document.createElement("input");
+  picker.type = "file";
+  picker.accept = ".pdf,.html,.htm,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,image/*,application/pdf";
+  picker.style.display = "none";
+  picker.onchange = () => {
+    const file = picker.files && picker.files[0];
+    if (!file) return;
+    const pickedName = cleanPickedPath(file.webkitRelativePath || file.name);
+    target.value = pickedName;
+    target.dispatchEvent(new Event("change", { bubbles: true }));
+    if (taskIndex !== null && fieldName) updateTask(taskIndex, fieldName, pickedName);
+    alert("El navegador solo entregó el nombre del archivo, no la ruta. Para abrirlo con un clic, usá Chrome/Edge actualizado y seleccioná nuevamente con Buscar archivo, o escribí una ruta relativa válida.");
+    picker.remove();
+  };
+  document.body.appendChild(picker);
+  picker.click();
+}
+async function pickFolderForInput(inputId, taskIndex = null, fieldName = null) {
+  const target = document.getElementById(inputId);
+  if (!target) return;
+  try {
+    const picked = await pickWithFileSystemAPI("directory");
+    if (!picked || !picked.handle) return;
+    const shown = `carpeta local: ${picked.handle.name}`;
+    target.value = shown;
+    target.dispatchEvent(new Event("change", { bubbles: true }));
+    if (taskIndex !== null && fieldName) {
+      const task = data.tasks[taskIndex];
+      if (task) {
+        updateTask(taskIndex, fieldName, shown);
+        await saveHandleRecord(handleKey(task.id, fieldName), "directory", picked.handle);
+        renderAll();
+      }
+    } else {
+      pendingPickedHandles[inputId] = picked;
+    }
+    alert("Carpeta vinculada correctamente. Al abrirla desde una tarea, el tablero mostrará los archivos de esa carpeta para elegir.");
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    alert("Este navegador no permite vincular carpetas desde un archivo HTML local. Probá con Chrome o Edge actualizado.");
+  }
+}
+
+async function pickSubjectFolder(i) {
+  const subject = data.subjects[i];
+  if (!subject) return;
+  try {
+    const picked = await pickWithFileSystemAPI("directory");
+    if (!picked || !picked.handle) return;
+    subject.link = `carpeta local: ${picked.handle.name}`;
+    subject.texto = "Abrir material";
+    await saveHandleRecord(subjectHandleKey(subject.materia), "directory", picked.handle);
+    saveData(); renderAll();
+    alert(`Carpeta vinculada correctamente para ${subject.materia}.`);
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    alert("Este navegador no permite vincular carpetas desde un archivo HTML local. Probá con Chrome o Edge actualizado.");
+  }
+}
+async function pickSubjectFile(i) {
+  const subject = data.subjects[i];
+  if (!subject) return;
+  try {
+    const picked = await pickWithFileSystemAPI("file");
+    if (!picked || !picked.handle) return;
+    subject.link = `archivo local: ${picked.handle.name}`;
+    subject.texto = "Abrir material";
+    await saveHandleRecord(subjectHandleKey(subject.materia), "file", picked.handle);
+    saveData(); renderAll();
+    alert(`Archivo vinculado correctamente para ${subject.materia}.`);
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    alert("Este navegador no permitió vincular el archivo. Probá con Chrome o Edge actualizado, o escribí una ruta relativa/URL válida.");
+  }
+}
+function addQuickTask() {
+  const materia = document.getElementById("quickMateria")?.value || "";
+  const actividad = document.getElementById("quickActividad")?.value.trim() || "";
+  const vencimiento = document.getElementById("quickVencimiento")?.value || "";
+  const prioridad = document.getElementById("quickPrioridad")?.value || "Alta";
+  const duracion = normalizeDuration(document.getElementById("quickDuracion")?.value || "");
+  const quickLink = document.getElementById("quickLinkActividad")?.value.trim() || "";
+  if (!materia || !actividad) {
+    alert("Completá al menos Materia y Actividad para usar la carga rápida.");
+    return;
+  }
+  const newId = "t" + Date.now();
+  data.tasks.push({
+    id: newId,
+    materia: canonicalSubject(materia), clase: "", actividad,
+    tipo: "Actividad", estado: "Pendiente", notas: "",
+    vencimiento, prioridad,
+    linkActividad: quickLink, linkNotas: "",
+    duracion, planHoy: false,
+    archivado: false,
+    ciclo: data.settings?.currentCycle || ""
+  });
+  assignPendingHandle("quickLinkActividad", newId, "linkActividad").catch(console.warn);
+  ["quickActividad","quickVencimiento","quickLinkActividad","quickDuracion"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+  focusIndex = 0;
+  saveData(); setupControls(); renderAll();
+}
+
+function addTask() {
+  const t = {
+    id: "t" + Date.now(),
+    materia: canonicalSubject(document.getElementById("newMateria").value),
+    clase: normalizeClassLabel(document.getElementById("newClase").value.trim()),
+    actividad: document.getElementById("newActividad").value.trim(),
+    tipo: document.getElementById("newTipo").value,
+    estado: document.getElementById("newEstado").value,
+    notas: document.getElementById("newNotas").value.trim(),
+    vencimiento: document.getElementById("newVencimiento").value,
+    prioridad: document.getElementById("newPrioridad").value,
+    duracion: normalizeDuration(document.getElementById("newDuracion").value),
+    planHoy: false,
+    linkActividad: document.getElementById("newLinkActividad").value.trim(),
+    linkNotas: "",
+    archivado: false,
+    ciclo: data.settings?.currentCycle || ""
+  };
+  if (!t.materia || !t.actividad) {
+    alert("Para agregar una actividad, completá al menos Materia y Actividad / Tarea.");
+    return;
+  }
+  data.tasks.push(t);
+  assignPendingHandle("newLinkActividad", t.id, "linkActividad").catch(console.warn);
+  ["newClase","newActividad","newNotas","newVencimiento","newLinkActividad","newDuracion"].forEach(id => document.getElementById(id).value = "");
+  saveData(); setupControls(); renderAll(); showView("detalle");
+}
+function filteredTasks() {
+  const q = normalize(document.getElementById("q")?.value || "");
+  const fm = document.getElementById("fMateria")?.value || "";
+  const ft = document.getElementById("fTipo")?.value || "";
+  const fe = document.getElementById("fEstado")?.value || "";
+  const fp = document.getElementById("fPrioridad")?.value || "";
+  return data.tasks.filter(t => {
+    if (fm && canonicalSubject(t.materia) !== canonicalSubject(fm)) return false;
+    if (ft && t.tipo !== ft) return false;
+    if (fe && t.estado !== fe) return false;
+    if (fp && t.prioridad !== fp) return false;
+    if (q) {
+      const hay = normalize([t.materia,t.clase,t.actividad,t.tipo,t.estado,t.notas,t.vencimiento,t.prioridad].join(" "));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+function subjectClass(name) {
+  const key = normalize(name);
+  if (key.includes("filosofia")) return "subject-filosofia";
+  if (key.includes("sociologia")) return "subject-sociologia";
+  if (key.includes("elementos")) return "subject-elementos";
+  if (key.includes("penal")) return "subject-penal-1";
+  if (key.includes("logica")) return "subject-logica";
+  return "subject-default";
+}
+
+function subjectColor(name) {
+  const key = normalize(name);
+  if (key.includes("filosofia")) return "#8d7fb0";
+  if (key.includes("sociologia")) return "#6c9f8a";
+  if (key.includes("elementos")) return "#b99861";
+  if (key.includes("penal")) return "#a66e72";
+  if (key.includes("logica")) return "#6f9bb5";
+  return "#7e9bb3";
+}
+
+function detailLinkTools(t, originalIndex, field, placeholder) {
+  const inputId = `${field}-${originalIndex}`;
+  const hasValue = !!(t[field] || "");
+  return `
+    <div class="row-link-picker">
+      <input id="${inputId}" value="${escapeHTML(t[field] || "")}" placeholder="${placeholder}" onchange="updateTask(${originalIndex}, '${field}', this.value)" />
+      <div class="material-action-row">
+        <button type="button" class="small secondary" onclick="pickFileForInput('${inputId}', ${originalIndex}, '${field}')">Archivo</button>
+        <button type="button" class="small secondary" onclick="pickFolderForInput('${inputId}', ${originalIndex}, '${field}')">Carpeta</button>
+        ${hasValue ? `<button type="button" class="small secondary" onclick="openTaskMaterialById('${t.id}', '${field}')">Abrir</button>` : ""}
+      </div>
+    </div>`;
+}
+
+function simpleNoteLinkInput(t, originalIndex) {
+  const value = t.linkNotas || "";
+  return `
+    <input value="${escapeHTML(value)}" placeholder="Link a resumen, foro, documento o nota externa" onchange="updateTask(${originalIndex}, 'linkNotas', this.value)" />
+    <span class="detail-note-hint">Para archivos o carpetas usá “Material de la actividad”. Acá pegá solo un enlace complementario si lo necesitás.</span>`;
+}
+
+function renderDetail() {
+  const tbody = document.querySelector("#detailTable tbody");
+  const rows = filteredTasks();
+  if (!rows.length) {
+    const empty = !hasTaskRecords()
+      ? emptyStateHTML("Detalle vacío", "Todavía no hay actividades cargadas. Primero agregá materias desde Configuración y después cargá tu primera tarea desde la carga rápida.", [{ label: "Agregar materias", onclick: "showView('configuracion')" }])
+      : emptyStateHTML("No hay registros con esos filtros", "Limpiá los filtros o agregá una nueva actividad desde la carga rápida o completa.", [{ label: "Limpiar filtros", onclick: "clearFilters()" }]);
+    tbody.innerHTML = `<tr><td colspan="10" class="detail-card-cell">${empty}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(t => {
+    const originalIndex = data.tasks.findIndex(x => x.id === t.id);
+    const done = normalize(t.estado) === "completado";
+    const subjectStyle = `style="--subject-color:${subjectColor(t.materia)}"`;
+    return `
+    <tr id="row-${t.id}">
+      <td colspan="10" class="detail-card-cell">
+        <div class="detail-card-row ${done ? "completed-card" : ""} ${t.archivado ? "archived-card" : ""}" ${subjectStyle}>
+          <div class="detail-card-main">
+            <div class="detail-grid-top">
+              <label class="detail-field"><span>Materia</span><select onchange="updateTask(${originalIndex}, 'materia', this.value)">${optionHTML(subjectsList(), t.materia)}</select></label>
+              <label class="detail-field"><span>Clase</span><input value="${escapeHTML(t.clase)}" placeholder="Ej.: C4" onchange="updateTask(${originalIndex}, 'clase', this.value)" /></label>
+              <label class="detail-field"><span>Actividad / tarea</span><input value="${escapeHTML(t.actividad)}" onchange="updateTask(${originalIndex}, 'actividad', this.value)" /></label>
+            </div>
+            <div class="detail-material-panel">
+              <label class="detail-field"><span>Material de la actividad</span>${detailLinkTools(t, originalIndex, "linkActividad", "PDF, carpeta o enlace del material")}</label>
+            </div>
+            <div class="detail-grid-meta">
+              <label class="detail-field"><span>Tipo</span><select onchange="updateTask(${originalIndex}, 'tipo', this.value)">${optionHTML(tipos, t.tipo)}</select></label>
+              <label class="detail-field"><span>Estado</span><select onchange="updateTask(${originalIndex}, 'estado', this.value)">${optionHTML(estados, t.estado)}</select></label>
+              <label class="detail-field"><span>Vencimiento</span><input type="date" value="${escapeHTML(t.vencimiento || "")}" onchange="updateTask(${originalIndex}, 'vencimiento', this.value)" /></label>
+              <label class="detail-field"><span>Prioridad</span><select onchange="updateTask(${originalIndex}, 'prioridad', this.value)">${optionHTML(prioridades, t.prioridad || "Media")}</select></label>
+              <label class="detail-field"><span>Duración</span><input type="number" min="0" step="5" value="${escapeHTML(t.duracion || "")}" placeholder="min" onchange="updateTask(${originalIndex}, 'duracion', this.value)" /></label>
+            </div>
+            <div class="detail-notes-panel">
+              <label class="detail-field"><span>Notas</span><input value="${escapeHTML(t.notas)}" placeholder="Observaciones, resumen, recordatorio" onchange="updateTask(${originalIndex}, 'notas', this.value)" /></label>
+              <label class="detail-field"><span>Enlace de apoyo opcional</span>${simpleNoteLinkInput(t, originalIndex)}</label>
+            </div>
+          </div>
+          <aside class="detail-card-side">
+            <div class="detail-due-box ${dueClass(t.vencimiento, t.estado)}"><strong>Días</strong>${dueText(t.vencimiento, t.estado)}</div>
+            <div class="detail-card-actions">
+              <button class="small secondary" onclick="toggleDone(${originalIndex})">${done ? "Reabrir" : "Completar"}</button>
+              <button class="small secondary" onclick="duplicateTask(${originalIndex})">Duplicar</button>
+              <button class="small secondary" onclick="toggleArchive(${originalIndex})">${t.archivado ? "Desarchivar" : "Archivar"}</button>
+              <button class="small danger" onclick="deleteTask(${originalIndex})">Eliminar</button>
+            </div>
+            <div class="detail-action-help">Archivar oculta la tarea de las vistas principales sin borrarla.</div>
+          </aside>
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+}
+function updateTask(i, field, value) {
+  let v = value.trim ? value.trim() : value;
+  if (field === "materia") v = canonicalSubject(v);
+  if (field === "clase") v = normalizeClassLabel(v);
+  if (field === "duracion") v = normalizeDuration(v);
+  data.tasks[i][field] = v;
+  saveData(); renderAll(false);
+}
+function toggleDone(i) {
+  if (!data.tasks[i]) return;
+  snapshotForUndo("Cambio de estado");
+  const wasDone = normalize(data.tasks[i].estado) === "completado";
+  data.tasks[i].estado = wasDone ? "Pendiente" : "Completado";
+  saveData(); renderAll();
+  showUndo(wasDone ? "Tarea reabierta." : "Tarea marcada como completada.");
+}
+function toggleArchive(i) {
+  if (!data.tasks[i]) return;
+  snapshotForUndo("Cambio de archivo");
+  data.tasks[i].archivado = !data.tasks[i].archivado;
+  const archived = data.tasks[i].archivado;
+  saveData(); renderAll();
+  showUndo(archived ? "Tarea archivada." : "Tarea desarchivada.");
+}
+function duplicateTask(i) {
+  if (!data.tasks[i]) return;
+  snapshotForUndo("Duplicación de tarea");
+  const copy = clone(data.tasks[i]);
+  copy.id = "t" + Date.now();
+  copy.estado = "Pendiente";
+  data.tasks.splice(i+1, 0, copy);
+  saveData(); renderAll();
+  showUndo("Tarea duplicada.");
+}
+function deleteTask(i) {
+  const t = data.tasks[i];
+  if (!t) return;
+  const desc = [t.materia, t.clase, t.actividad].filter(Boolean).join(" — ");
+  const msg = `Vas a eliminar esta actividad${desc ? `: ${desc}` : ""}.\n\nEsta acción no se puede deshacer. ¿Querés continuar?`;
+  if (!confirm(msg)) return;
+  data.tasks.splice(i,1);
+  saveData(); renderAll();
+}
+function goDetail(id) {
+  showView("detalle");
+  clearFilters(false);
+  renderDetail();
+  setTimeout(() => {
+    const row = document.getElementById("row-" + id);
+    if (row) {
+      row.scrollIntoView({behavior:"smooth", block:"center"});
+      row.style.outline = "3px solid #2563eb";
+      setTimeout(() => row.style.outline = "", 1800);
+    }
+  }, 80);
+}
+function clearFilters(render=true) {
+  ["q","fMateria","fTipo","fEstado","fPrioridad"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  if (render) renderDetail();
+}
+
+function renderGuide() {
+  const box = document.getElementById("guideContent");
+  if (!box) return;
+  const guideSections = [
+    {
+      title: "Inicio",
+      lines: [
+        "Usá esta solapa para decidir qué hacer ahora. Muestra una tarea sugerida, cuántos días faltan, el avance general y accesos rápidos para abrir material o ver el detalle.",
+        "Las acciones que cambian una tarea, como marcar completada o posponer vencimientos, piden confirmación para evitar errores por un clic accidental."
+      ]
+    },
+    {
+      title: "Agenda",
+      lines: [
+        "Organiza las tareas por vencimiento: vencidas, de hoy y próximas. Sirve para revisar el día sin entrar a todas las materias.",
+        "Si una tarea antigua ya no debe aparecer en la agenda, podés archivarla o ajustar la opción de tareas antiguas desde Configuración."
+      ]
+    },
+    {
+      title: "Materias",
+      lines: [
+        "Muestra el avance de cada materia, sus pendientes más cercanos y el acceso al material principal. El submenú permite ver todas las materias o una sola.",
+        "Para que los reportes sean claros, conviene usar siempre el mismo nombre de materia al cargar actividades."
+      ]
+    },
+    {
+      title: "Exámenes",
+      lines: [
+        "Permite cargar parciales, recuperatorios, finales y fechas adicionales. El tablero toma la próxima fecha futura marcada como activa para calcular alertas de preparación.",
+        "La opción ‘Incluir en planificación’ indica si esa materia debe usarse para generar avisos de examen. Si la desactivás, sus fechas quedan guardadas pero no generan prioridad."
+      ]
+    },
+    {
+      title: "Radar",
+      lines: [
+        "Resume las urgencias y prioridades. Es una vista de control: ayuda a ver rápido qué está vencido, qué vence pronto y qué materias necesitan atención.",
+        "No hace falta cargar datos desde el Radar. La información se alimenta con las actividades, materias y fechas cargadas en el tablero."
+      ]
+    },
+    {
+      title: "Detalle",
+      lines: [
+        "Es la zona principal para cargar, editar y revisar actividades. Podés usar la carga rápida para tareas simples o la carga completa cuando necesites más datos.",
+        "Desde cada actividad podés completar, reabrir, archivar, duplicar, agregar notas y vincular archivos o enlaces. Algunas acciones muestran opción de deshacer."
+      ]
+    },
+    {
+      title: "Configuración",
+      lines: [
+        "Reúne las herramientas de mantenimiento: respaldo JSON, restauración de plantilla, materiales principales por materia, fechas de exámenes, tareas antiguas y nuevo cuatrimestre.",
+        "Antes de hacer cambios grandes, conviene usar ‘Exportar JSON’. Ese archivo sirve para recuperar tus datos o pasarlos a otro navegador."
+      ]
+    },
+    {
+      title: "Materiales locales",
+      lines: [
+        "Podés vincular una carpeta, un archivo o una URL por materia. Si elegís una carpeta, el tablero puede mostrar los archivos disponibles para abrir el material correspondiente.",
+        "Los permisos de carpetas dependen del navegador. Si cambiás de equipo, navegador o importás un respaldo, puede ser necesario volver a elegir las carpetas."
+      ]
+    },
+    {
+      title: "Nuevo cuatrimestre",
+      lines: [
+        "Para empezar desde cero, primero exportá un JSON de respaldo. Después podés vaciar el tablero o cargar nuevas materias, fechas y materiales.",
+        "Vaciar el tablero elimina actividades actuales del navegador. Restaurar plantilla inicial vuelve al estado incluido en este archivo."
+      ]
+    }
+  ];
+  box.innerHTML = `
+    <h4>Guía rápida del tablero</h4>
+    <p>Esta ayuda explica cómo usar cada solapa del tablero. No hace referencia a columnas de Excel ni a fórmulas: todo se carga desde esta misma pantalla.</p>
+    <div class="guide-section-grid">
+      ${guideSections.map(section => `
+        <section class="guide-section">
+          <h4>${escapeHTML(section.title)}</h4>
+          ${section.lines.map(line => `<p>${escapeHTML(line)}</p>`).join("")}
+        </section>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderDashboardStatus() {
+  const box = document.getElementById("dashboardStatus");
+  if (!box) return;
+  const tasks = Array.isArray(data.tasks) ? data.tasks : [];
+  const subjects = Array.isArray(data.subjects) ? data.subjects : [];
+  const exams = Array.isArray(data.exams) ? data.exams : [];
+  const archived = tasks.filter(t => t.archivado).length;
+  const visible = tasks.filter(t => !t.archivado).length;
+  const pending = tasks.filter(t => !t.archivado && !isCompleted(t)).length;
+  const completed = tasks.filter(t => !t.archivado && isCompleted(t)).length;
+  const last = data?.settings?.lastSaved ? formatSaveTime(data.settings.lastSaved).replace(/^Guardado local:\s*/, "") : "Local automático";
+  box.innerHTML = `
+    <div class="dashboard-status-item"><span>Materias</span><strong>${subjects.length}</strong></div>
+    <div class="dashboard-status-item"><span>Tareas visibles</span><strong>${visible}</strong></div>
+    <div class="dashboard-status-item"><span>Pendientes</span><strong>${pending}</strong></div>
+    <div class="dashboard-status-item"><span>Completadas</span><strong>${completed}</strong></div>
+    <div class="dashboard-status-item"><span>Archivadas</span><strong>${archived}</strong></div>
+    <div class="dashboard-status-item"><span>Último guardado</span><strong>${escapeHTML(last)}</strong></div>
+  `;
+}
+
+function renderSettings() {
+  const box = document.getElementById("settingsContent");
+  if (!box) return;
+  data.settings = { ...defaultSettings(), ...(data.settings || {}) };
+  const settings = data.settings;
+  const activeSubjects = data.subjects.map(s => canonicalSubject(s.materia)).filter(Boolean);
+  const archivedCount = data.tasks.filter(t => t.archivado).length;
+  const visibleCount = data.tasks.filter(t => !t.archivado).length;
+  box.innerHTML = `
+    <div class="settings-block">
+      <label class="checkline">
+        <input type="checkbox" ${settings.hideOldOverdue !== false ? "checked" : ""} onchange="updateSetting('hideOldOverdue', this.checked)" />
+        Ocultar vencidas antiguas del Inicio, Agenda, Radar y Materias
+      </label>
+      <label class="inline-setting">Días para considerar antigua
+        <input type="number" min="1" max="365" value="${escapeHTML(settings.oldOverdueDays ?? 30)}" onchange="updateSetting('oldOverdueDays', this.value)" />
+      </label>
+      <label class="inline-setting">Ciclo actual
+        <input value="${escapeHTML(settings.currentCycle || '')}" onchange="updateSetting('currentCycle', this.value)" placeholder="Ej.: 2026 - 2º cuatrimestre" />
+      </label>
+      <p class="config-note">Tareas visibles: ${visibleCount}. Archivadas: ${archivedCount}. Las archivadas no aparecen en el uso diario.</p>
+    </div>
+
+    <hr class="soft-separator" />
+
+    <div class="settings-block">
+      <h4>Materias activas</h4>
+      <p class="config-note">Estas materias alimentan los desplegables, tarjetas de Materias, Exámenes y materiales principales.</p>
+      <div class="subject-chip-list">
+        ${activeSubjects.length ? activeSubjects.map((m, i) => `
+          <span class="subject-chip" style="--subject-color:${subjectColor(m)}">
+            ${escapeHTML(m)}
+            <button type="button" title="Eliminar materia" onclick="removeSubject(${i})">×</button>
+          </span>`).join("") : `<span class="muted">No hay materias activas.</span>`}
+      </div>
+      <div class="add-subject-row no-print">
+        <input id="cfgNewSubject" placeholder="Nueva materia" />
+        <input id="cfgNewSubjectLink" placeholder="Carpeta, archivo o URL del material principal" />
+        <button type="button" class="secondary" onclick="addSubjectFromConfig()">Agregar materia</button>
+      </div>
+    </div>
+
+    <hr class="soft-separator" />
+
+    <div class="settings-block term-start-panel">
+      <h4>Empezar nuevo cuatrimestre</h4>
+      <p class="config-note">Usá esto cuando cambies de semestre. Archiva las tareas actuales, limpia la vista diaria y crea materias nuevas sin depender de datos anteriores.</p>
+      <label class="inline-setting">Nombre del nuevo ciclo
+        <input id="newTermName" value="${escapeHTML(settings.currentCycle || '')}" placeholder="Ej.: 2026 - 2º cuatrimestre" />
+      </label>
+      <label class="full-setting">Materias nuevas, una por línea
+        <textarea id="newTermSubjects" rows="5" placeholder="Derecho Comercial I\nDerecho Constitucional\nDerecho de las Obligaciones\nDerecho Penal II\nMetodología de la Investigación"></textarea>
+      </label>
+      <div class="settings-actions no-print">
+        <button type="button" class="secondary" onclick="startNewTerm(true)">Archivar actual e iniciar nuevo</button>
+        <button type="button" class="danger" onclick="startNewTerm(false)">Borrar tareas e iniciar nuevo</button>
+      </div>
+      <p class="config-note"><strong>Recomendación:</strong> antes de iniciar un cuatrimestre nuevo, usá Exportar JSON. Así conservás una copia completa por seguridad.</p>
+    </div>`;
+}
+
+function updateSetting(key, value) {
+  data.settings = { ...defaultSettings(), ...(data.settings || {}) };
+  if (key === "oldOverdueDays") value = Math.max(1, Number(value) || 30);
+  data.settings[key] = value;
+  saveData(); renderAll();
+}
+
+function addSubjectFromConfig() {
+  const nameEl = document.getElementById("cfgNewSubject");
+  const linkEl = document.getElementById("cfgNewSubjectLink");
+  const materia = canonicalSubject(nameEl?.value || "");
+  if (!materia) return alert("Escribí el nombre de la materia.");
+  if (data.subjects.some(s => canonicalSubject(s.materia) === materia)) return alert("Esa materia ya existe.");
+  data.subjects.push({ materia, texto: "Abrir material", link: (linkEl?.value || "").trim() });
+  data.exams.push({ materia, primerParcial:"", segundoParcial:"", recuperatorio:"", final:"", extraFechas:[], activo:true });
+  saveData(); setupControls(); renderAll();
+}
+
+function removeSubject(index) {
+  const materia = data.subjects[index]?.materia;
+  if (!materia) return;
+  const activeTasks = data.tasks.filter(t => !t.archivado && canonicalSubject(t.materia) === canonicalSubject(materia)).length;
+  const msg = activeTasks
+    ? `La materia "${materia}" tiene ${activeTasks} tarea(s) visible(s). Si la eliminás, esas tareas seguirán existiendo pero la materia dejará de estar en libros/exámenes. ¿Continuar?`
+    : `¿Eliminar la materia "${materia}" de la configuración?`;
+  if (!confirm(msg)) return;
+  data.subjects.splice(index, 1);
+  data.exams = data.exams.filter(e => canonicalSubject(e.materia) !== canonicalSubject(materia));
+  saveData(); setupControls(); renderAll();
+}
+
+function startNewTerm(archiveExisting) {
+  const term = (document.getElementById("newTermName")?.value || "").trim() || "Nuevo cuatrimestre";
+  const raw = document.getElementById("newTermSubjects")?.value || "";
+  const subjects = raw.split(/\n|;/).map(x => canonicalSubject(x.trim())).filter(Boolean);
+  if (!subjects.length) return alert("Cargá al menos una materia nueva, una por línea.");
+  const unique = [...new Set(subjects)];
+  const actionText = archiveExisting ? "archivar todas las tareas actuales" : "borrar todas las tareas actuales";
+  if (!confirm(`Esto va a ${actionText} e iniciar el ciclo "${term}" con ${unique.length} materia(s). Conviene exportar un JSON antes. ¿Continuar?`)) return;
+  if (archiveExisting) {
+    data.tasks.forEach(t => { t.archivado = true; });
+  } else {
+    data.tasks = [];
+  }
+  data.subjects = unique.map(m => ({ materia: m, texto: "Abrir material", link: "" }));
+  data.exams = unique.map(m => ({ materia: m, primerParcial:"", segundoParcial:"", recuperatorio:"", final:"", extraFechas:[], activo:true }));
+  data.settings = { ...defaultSettings(), ...(data.settings || {}), currentCycle: term, hideOldOverdue: true };
+  saveData(); setupControls(); renderAll(); showView("inicio");
+  alert("Nuevo cuatrimestre iniciado. Ahora podés cargar materiales, fechas de exámenes y tareas nuevas.");
+}
+
+function archiveOldOverdue() {
+  const old = data.tasks.filter(t => !t.archivado && isOldOverdue(t));
+  if (!old.length) return alert("No hay vencidas antiguas para archivar.");
+  if (!confirm(`Se archivarán ${old.length} tarea(s) vencida(s) antiguas. ¿Continuar?`)) return;
+  old.forEach(t => { t.archivado = true; });
+  saveData(); setupControls(); renderAll();
+}
+
+function unarchiveAll() {
+  const archived = data.tasks.filter(t => t.archivado);
+  if (!archived.length) return alert("No hay tareas archivadas.");
+  if (!confirm(`Se volverán a mostrar ${archived.length} tarea(s) archivada(s). ¿Continuar?`)) return;
+  archived.forEach(t => { t.archivado = false; });
+  saveData(); setupControls(); renderAll();
+}
+
+function renderAll(rerenderDetail=true) {
+  renderMetrics();
+  renderBooks();
+  renderExams();
+  renderRadar();
+  renderFocusMode();
+  renderActionNow();
+  renderSubjectPlan();
+  renderExamPrep();
+  renderAgenda();
+  if (rerenderDetail) renderDetail();
+  renderGuide();
+  renderSettings();
+  renderMaterialStatus();
+  renderDashboardStatus();
+  updateSaveStatus();
+}
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === name));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === name));
+  if (name === "detalle") renderDetail();
+  if (name === "materias") renderSubjectPlan();
+  if (name === "preparacion") renderExamPrep();
+  if (name === "configuracion") { renderSettings(); renderDashboardStatus(); renderMaterialStatus(); }
+  if (name === "semana") renderAgenda();
+  if (name === "radar") renderRadar();
+}
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tablero_actividades_backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const ok = confirm("Importar este JSON reemplaza la información actual del tablero por la del archivo seleccionado. Exportá un JSON antes si querés conservar los datos actuales. ¿Continuar?");
+  if (!ok) { event.target.value = ""; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      if (!obj.tasks || !obj.subjects || !obj.exams) throw new Error("Estructura inválida");
+      data = migrateData(obj);
+      saveData(); setupControls(); renderAll();
+      alert("Datos importados correctamente.");
+    } catch(e) {
+      alert("No se pudo importar el JSON: " + e.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+function resetData() {
+  const msg = "Restaurar plantilla inicial reemplaza los datos guardados en este navegador por el estado incluido en este archivo. Conviene exportar un JSON antes. ¿Continuar?";
+  if (!confirm(msg)) return;
+  const theme = currentTheme();
+  data = clone(originalData);
+  data.settings = { ...defaultSettings(), ...(data.settings || {}), theme };
+  saveData(); setupControls(); renderAll();
+  alert("Plantilla inicial restaurada.");
+}
+
+
+function currentTheme() {
+  const theme = data?.settings?.theme === "dark" ? "dark" : "light";
+  return theme;
+}
+function applyTheme() {
+  const theme = currentTheme();
+  document.documentElement.setAttribute("data-theme", theme);
+  updateThemeButton();
+}
+function updateThemeButton() {
+  const btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  const dark = currentTheme() === "dark";
+  btn.textContent = dark ? "Modo claro" : "Modo oscuro";
+  btn.title = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+  btn.setAttribute("aria-pressed", dark ? "true" : "false");
+}
+function toggleTheme() {
+  data.settings = { ...defaultSettings(), ...(data.settings || {}) };
+  data.settings.theme = currentTheme() === "dark" ? "light" : "dark";
+  applyTheme();
+  saveData();
+}
+
+function formatSaveTime(iso) {
+  if (!iso) return "Guardado local automático";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "Guardado local automático";
+  return "Guardado local: " + d.toLocaleString("es-AR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
+}
+function updateSaveStatus() {
+  const el = document.getElementById("saveStatus");
+  if (!el) return;
+  el.textContent = formatSaveTime(data?.settings?.lastSaved);
+  el.title = "Los cambios se guardan en este navegador. Para una copia externa, exportá un JSON desde Configuración.";
+}
+function materialStatusText(subject) {
+  const link = String(subject?.link || "").trim();
+  if (!link) return "Sin material vinculado.";
+  if (/^carpeta local:/i.test(link)) return "Carpeta vinculada. Si no abre, usá Buscar carpeta para renovar el permiso.";
+  if (/^archivo local:/i.test(link)) return "Archivo vinculado. Si no abre, usá Buscar archivo para renovar el permiso.";
+  if (/^https?:\/\//i.test(link)) return "URL cargada.";
+  return "Ruta escrita manualmente. Debe ser válida desde la ubicación de este HTML.";
+}
+function renderMaterialStatus() {
+  const box = document.getElementById("materialStatus");
+  if (!box) return;
+  const subjects = data.subjects || [];
+  box.innerHTML = subjects.length ? subjects.map(s => `
+    <div class="material-status-item">
+      <strong>${escapeHTML(s.materia || "Materia")}</strong>
+      <span>${escapeHTML(materialStatusText(s))}</span>
+    </div>`).join("") : `<div class="material-status-item"><strong>Sin materias</strong><span>Agregá materias activas para poder vincular materiales.</span></div>`;
+}
+function clearToBlankTemplate() {
+  const msg = "Esto deja el tablero vacío: borra materias, tareas y fechas guardadas en este navegador. Conviene exportar un JSON antes. ¿Continuar?";
+  if (!confirm(msg)) return;
+  const typed = prompt('Para confirmar el vaciado del tablero, escribí VACIAR en mayúsculas.');
+  if (typed !== 'VACIAR') return alert('Vaciado cancelado. No se hicieron cambios.');
+  data = migrateData({
+    subjects: [],
+    exams: [],
+    tasks: [],
+    guide: originalData.guide || [],
+    settings: { ...defaultSettings(), currentCycle: "Nuevo ciclo", hideOldOverdue: true, theme: currentTheme() }
+  });
+  saveData(); setupControls(); renderAll(); showView("configuracion");
+  alert("Tablero vacío creado. Agregá tus materias en Configuración → Tareas antiguas, materias y nuevo cuatrimestre.");
+}
+let lastUndoSnapshot = null;
+let undoTimer = null;
+function snapshotForUndo(message) {
+  lastUndoSnapshot = { data: clone(data), message };
+}
+function showUndo(message) {
+  const bar = document.getElementById("undoBar");
+  const text = document.getElementById("undoText");
+  if (!bar || !text) return;
+  text.textContent = message;
+  bar.classList.add("show");
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => bar.classList.remove("show"), 7000);
+}
+function undoLastChange() {
+  if (!lastUndoSnapshot) return;
+  data = migrateData(lastUndoSnapshot.data);
+  saveData(); setupControls(); renderAll();
+  const bar = document.getElementById("undoBar");
+  if (bar) bar.classList.remove("show");
+  lastUndoSnapshot = null;
+}
+
+applyTheme();
+setupControls();
+renderAll();
+
+
+</script>
+</body>
+</html>
