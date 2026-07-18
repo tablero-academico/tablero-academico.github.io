@@ -32,6 +32,26 @@
   const requested = location.hash.replace('#', '');
   openPanel(panels.some((panel) => panel.dataset.panelContent === requested) ? requested : 'funciones', false);
 
+  const screenshotDialog = document.getElementById('screenshot-dialog');
+  const screenshotImage = document.getElementById('screenshot-full');
+  const screenshotTitle = document.getElementById('screenshot-title');
+  const screenshotCopy = document.getElementById('screenshot-copy');
+
+  document.querySelectorAll('[data-screenshot]').forEach((card) => {
+    card.addEventListener('click', () => {
+      screenshotImage.src = card.dataset.screenshot;
+      screenshotImage.alt = `Vista ampliada de ${card.dataset.title} en Tablero Académico`;
+      screenshotTitle.textContent = card.dataset.title;
+      screenshotCopy.textContent = card.dataset.copy;
+      screenshotDialog.showModal();
+    });
+  });
+
+  screenshotDialog.querySelector('.dialog-close').addEventListener('click', () => screenshotDialog.close());
+  screenshotDialog.addEventListener('click', (event) => {
+    if (event.target === screenshotDialog) screenshotDialog.close();
+  });
+
   const form = document.getElementById('feedback-form');
   form.addEventListener('submit', (event) => {
     event.preventDefault();
